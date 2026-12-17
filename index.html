@@ -1710,10 +1710,51 @@
       .prog-scroll-hint { display: none; }
       #accreditation { padding: 68px 0 56px; }
       .accred-card { width: 220px; padding: 28px 20px 24px; }
-      #hybrid-learning { padding: 68px 0 56px; }
-      .hybrid-steps { flex-direction: column; gap: 36px; align-items: center; }
+      #hybrid-learning { padding: 68px 0 56px; text-align: center; }
+      #hybrid-learning .section-wrap { padding: 0 24px; text-align: center; }
+      .hybrid-steps {
+        flex-direction: column;
+        gap: 40px;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        padding: 0;
+        margin: 0 auto;
+      }
       .hybrid-step:not(:last-child)::after { display: none; }
-      .hybrid-step-desc { max-width: 340px; }
+      .hybrid-step {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        width: 100%;
+        max-width: 300px;
+        margin: 0 auto;
+        padding: 0;
+        gap: 0;
+      }
+      .hybrid-step-top {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        margin-bottom: 16px;
+        width: 100%;
+      }
+      .hybrid-num {
+        margin: 0 auto;
+        width: 40px; height: 40px; font-size: 14px;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .hybrid-icon-wrap {
+        margin: 0 auto;
+        width: 56px; height: 56px;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .hybrid-icon-wrap svg { width: 24px; height: 24px; }
+      .hybrid-step-title { font-size: 15px; margin-bottom: 8px; text-align: center; width: 100%; }
+      .hybrid-step-desc { font-size: 13.5px; max-width: 280px; margin: 0 auto; text-align: center; }
+      #hybrid-learning .hybrid-sub { text-align: center; margin-left: auto; margin-right: auto; }
       .gallery-card { flex: 0 0 240px; height: 350px; }
       .gallery-track { padding: 0 22px 18px; gap: 12px; }
       #gallery .section-wrap { padding: 0 22px; }
@@ -1797,10 +1838,10 @@
       .cta-h2 { font-size: clamp(22px, 6vw, 32px); }
       .cta-p  { font-size: 14px; margin-bottom: 28px; }
       .btn-cta-white, .btn-cta-outline { padding: 11px 22px; font-size: 12px; }
-      .prog-panel { width: 86vw; height: 48vh; border-radius: 8px; }
-      .prog-panel-content { padding: 16px 16px 22px; gap: 8px; }
+      .prog-panel { width: 86vw; height: 42vh; border-radius: 8px; }
+      .prog-panel-content { padding: 16px 16px 20px; gap: 8px; }
       .prog-panel-right { display: none; }
-      .prog-title { font-size: clamp(26px, 9vw, 40px); }
+      .prog-title { font-size: clamp(24px, 8vw, 38px); }
       .prog-cat   { font-size: 10px; letter-spacing: 1.5px; }
       .prog-dots  { display: none; }
       .prog-stats-strip { padding: 20px 14px; }
@@ -1810,17 +1851,24 @@
       .prog-headline  { padding: 36px 18px 24px; }
       .prog-headline .section-h2 { font-size: clamp(24px, 7vw, 34px); }
       .prog-anchor-list li a { padding: 10px 10px; font-size: 10px; }
+      /* On mobile: let the bleed colour show on the well, image stays clear */
+      .prog-panel-bg {
+        background-blend-mode: normal;
+      }
       #accreditation { padding: 52px 0 40px; }
       .accred-card { width: 100%; max-width: 260px; padding: 22px 16px 18px; }
       .accred-logo-wrap { width: 80px; height: 80px; }
       .accred-logo-wrap img { width: 60px; height: 60px; }
       #hybrid-learning { padding: 52px 0 40px; }
       #hybrid-learning h2 { font-size: clamp(22px, 7vw, 32px); }
-      .hybrid-sub { font-size: 13px; margin-bottom: 40px; }
-      .hybrid-icon-wrap { width: 52px; height: 52px; }
+      #hybrid-learning .section-wrap { padding: 0 20px; }
+      .hybrid-sub { font-size: 13px; margin-bottom: 32px; }
+      .hybrid-step { max-width: 280px; }
+      .hybrid-num { width: 36px; height: 36px; font-size: 13px; }
+      .hybrid-icon-wrap { width: 50px; height: 50px; }
       .hybrid-icon-wrap svg { width: 22px; height: 22px; }
       .hybrid-step-title { font-size: 14px; }
-      .hybrid-step-desc { font-size: 12.5px; }
+      .hybrid-step-desc { font-size: 12.5px; max-width: 260px; }
       .gallery-card { flex: 0 0 180px; height: 265px; }
       .gallery-track { padding: 0 14px 12px; gap: 10px; }
       #gallery .section-wrap { padding: 0 14px; }
@@ -1850,12 +1898,18 @@
       .section-wrap { padding: 0 14px; }
       #accreditation  { padding: 44px 0 32px; }
       #hybrid-learning { padding: 44px 0 32px; }
+      #hybrid-learning .section-wrap { padding: 0 14px; }
       #cta-banner { padding: 36px 12px; }
       .gallery-card { flex: 0 0 160px; height: 240px; }
       .gallery-track { padding: 0 12px 10px; gap: 8px; }
       .alumni-card { flex: 0 0 88vw; height: 48vh; min-height: 260px; }
-      .prog-panel { width: 90vw; height: 46vh; }
-      .prog-title { font-size: clamp(22px, 9vw, 36px); }
+      .prog-panel { width: 90vw; height: 40vh; }
+      .prog-title { font-size: clamp(20px, 8vw, 34px); }
+      .hybrid-num { width: 32px; height: 32px; font-size: 12px; }
+      .hybrid-icon-wrap { width: 44px; height: 44px; }
+      .hybrid-icon-wrap svg { width: 18px; height: 18px; }
+      .hybrid-step { max-width: 260px; }
+      .hybrid-step-desc { max-width: 240px; }
       .footer-social a { width: 32px; height: 32px; }
       .footer-social { gap: 7px; }
       .footer-col h4 { font-size: 10px; }
@@ -1866,8 +1920,8 @@
     @media (max-width: 380px) {
       .hero-h1 { font-size: 15px; }
       .ann-inner > span:not(.ann-badge) { display: none; }
-      .prog-panel { width: 92vw; height: 44vh; }
-      .prog-title { font-size: 22px; }
+      .prog-panel { width: 92vw; height: 38vh; }
+      .prog-title { font-size: 20px; }
       .prog-cat   { font-size: 9px; letter-spacing: 1px; }
       .prog-stat-item { padding: 0 10px; }
       .prog-stat-num  { font-size: 18px; }
@@ -2017,6 +2071,7 @@
     #hybrid-learning {
       background: #fff;
       padding: 100px 0 90px;
+      text-align: center;
     }
     #hybrid-learning .section-eyebrow {
       font-size: 11px;
@@ -2047,12 +2102,15 @@
       max-width: 600px;
       line-height: 1.65;
       margin-bottom: 72px;
+      margin-left: auto;
+      margin-right: auto;
     }
     .hybrid-steps {
       display: flex;
       align-items: flex-start;
       gap: 0;
       position: relative;
+      justify-content: center;
     }
     .hybrid-step {
       flex: 1;
@@ -2611,7 +2669,7 @@
        FLEXIBLE HYBRID LEARNING
   ============================================================ -->
   <section id="hybrid-learning" aria-label="How You'll Learn">
-    <div class="section-wrap" style="max-width:1060px;margin:0 auto;">
+    <div class="section-wrap" style="max-width:1060px;margin:0 auto;width:100%;box-sizing:border-box;">
 
       <div class="section-eyebrow">How You'll Learn</div>
       <h2>Flexible Hybrid Learning</h2>
