@@ -594,18 +594,6 @@
       #mobile-menu { display: block; }
       .nav-inner { padding: 0 20px; }
     }
-    @media (max-width: 768px) {
-      #af-chat-widget { width: 320px; right: 16px; bottom: 90px; }
-      #af-chat-btn { bottom: 22px; right: 16px; }
-    }
-    @media (max-width: 600px) {
-      #af-chat-btn { bottom: 16px; right: 14px; width: 46px; height: 46px; }
-      #af-chat-btn img { width: 28px; height: 28px; }
-    }
-    @media (max-width: 500px) {
-      #af-chat-widget { width: calc(100vw - 24px); max-height: 75vh; bottom: 84px; right: 12px; left: 12px; }
-      #af-chat-btn { bottom: 20px; right: 16px; width: 50px; height: 50px; }
-    }
 
     :focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
 
@@ -868,10 +856,7 @@
 
     /* Hero responsive — tablet */
     @media (max-width: 860px) {
-      .hero-content {
-        padding: calc(var(--ann-h) + var(--nav-h) + 20px) 28px 44px;
-        max-width: 100%;
-      }
+      .hero-content { padding: calc(var(--ann-h) + var(--nav-h) + 20px) 28px 44px; max-width: 100%; }
     }
     .section-wrap { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
     .section-eyebrow {
@@ -1350,17 +1335,7 @@
     .gallery-arrow-prev:hover { transform: scale(1.1); }
     .gallery-arrow-next:hover { transform: scale(1.1); }
 
-    @media (max-width: 900px) {
-      .gallery-card { flex: 0 0 240px; height: 350px; }
-      .gallery-track { padding: 0 24px 16px; gap: 12px; }
-      #gallery .section-wrap { padding: 0 24px; }
-    }
-    @media (max-width: 600px) {
-      .gallery-card { flex: 0 0 200px; height: 290px; }
-      .gallery-track { padding: 0 16px 12px; gap: 10px; }
-      #gallery .section-wrap { padding: 0 16px; }
-      #gallery { padding: 60px 0 52px; }
-    }
+    /* gallery responsive — handled in unified block below */
 
     /* =========================================================
        ALUMNI — Horizontal Scroll-Snap Carousel
@@ -1427,13 +1402,15 @@
     }
     .alumni-card:hover .alumni-card-bg { transform: scale(1.04); }
 
-    /* Colour tints (replaced by real images later) */
-    .alumni-card:nth-child(1) .alumni-card-bg { background: linear-gradient(160deg,#1a0800,#5c2800); }
-    .alumni-card:nth-child(2) .alumni-card-bg { background: linear-gradient(160deg,#001a18,#005c50); }
-    .alumni-card:nth-child(3) .alumni-card-bg { background: linear-gradient(160deg,#0a0a2e,#2a2a8e); }
-    .alumni-card:nth-child(4) .alumni-card-bg { background: linear-gradient(160deg,#1a0010,#5c0040); }
-    .alumni-card:nth-child(5) .alumni-card-bg { background: linear-gradient(160deg,#0a1a00,#2a5c00); }
-    .alumni-card:nth-child(6) .alumni-card-bg { background: linear-gradient(160deg,#0a0800,#3c3000); }
+    /* Colour tints removed — real images used via inline style */
+    .alumni-card:nth-child(1) .alumni-card-bg,
+    .alumni-card:nth-child(2) .alumni-card-bg,
+    .alumni-card:nth-child(3) .alumni-card-bg,
+    .alumni-card:nth-child(4) .alumni-card-bg,
+    .alumni-card:nth-child(5) .alumni-card-bg,
+    .alumni-card:nth-child(6) .alumni-card-bg,
+    .alumni-card:nth-child(7) .alumni-card-bg,
+    .alumni-card:nth-child(8) .alumni-card-bg { background-color: #111; }
 
     /* Dark gradient overlay — text sits on bottom */
     .alumni-card-overlay {
@@ -1516,16 +1493,7 @@
       stroke-linecap: round; stroke-linejoin: round;
     }
 
-    @media (max-width: 900px) {
-      .alumni-card { flex: 0 0 60vw; min-width: 240px; height: 60vh; min-height: 380px; }
-    }
-    @media (max-width: 600px) {
-      #alumni { padding: 60px 0 0; }
-      #alumni .section-wrap { padding: 0 20px; }
-      .alumni-card { flex: 0 0 82vw; min-width: 200px; height: 56vh; min-height: 320px; }
-      .alumni-card-name { font-size: clamp(18px, 5vw, 26px); }
-      .alumni-arrows { padding: 24px 0 36px; }
-    }
+    /* alumni responsive — handled in unified block below */
 
     /* =========================================================
        EVENTS
@@ -2730,90 +2698,80 @@
 
         <!-- 1 · Graphic Design -->
         <div class="gallery-card gc-graphic">
-          <div class="gallery-card-icon">
-            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          </div>
+          <div class="gallery-card-icon" style="display:none"></div>
+          <img src="studentWork1.png" alt="Graphic Design student work" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;">
           <div class="gallery-card-tag">Graphic Design</div>
           <div class="gallery-label">Brand Identity</div>
         </div>
 
         <!-- 2 · 3D Animation -->
         <div class="gallery-card gc-animation">
-          <div class="gallery-card-icon">
-            <svg viewBox="0 0 24 24"><path d="M15 10l4.553-2.07A1 1 0 0 1 21 8.84v6.32a1 1 0 0 1-1.447.91L15 14M3 8h12a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2z"/></svg>
-          </div>
+          <div class="gallery-card-icon" style="display:none"></div>
+          <img src="studentwiork2.png" alt="3D Animation student work" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;">
           <div class="gallery-card-tag">3D Animation</div>
           <div class="gallery-label">Character Reel</div>
         </div>
 
         <!-- 3 · Photography -->
         <div class="gallery-card gc-photo">
-          <div class="gallery-card-icon">
-            <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-          </div>
+          <div class="gallery-card-icon" style="display:none"></div>
+          <img src="studentWork3.png" alt="Photography student work" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;">
           <div class="gallery-card-tag">Photography</div>
           <div class="gallery-label">Portrait Series</div>
         </div>
 
         <!-- 4 · Interior Design -->
         <div class="gallery-card gc-interior">
-          <div class="gallery-card-icon">
-            <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
-          </div>
+          <div class="gallery-card-icon" style="display:none"></div>
+          <img src="StudentWork4.png" alt="Interior Design student work" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;">
           <div class="gallery-card-tag">Interior Design</div>
           <div class="gallery-label">Living Space</div>
         </div>
 
         <!-- 5 · Arch Visualisation -->
         <div class="gallery-card gc-arch">
-          <div class="gallery-card-icon">
-            <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg>
-          </div>
+          <div class="gallery-card-icon" style="display:none"></div>
+          <img src="Studentwork5.png" alt="Arch Vis student work" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;">
           <div class="gallery-card-tag">Arch Vis</div>
           <div class="gallery-label">3D Render</div>
         </div>
 
         <!-- 6 · Cinematography -->
         <div class="gallery-card gc-cinema">
-          <div class="gallery-card-icon">
-            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="2" y1="7" x2="7" y2="7"/><line x1="2" y1="17" x2="7" y2="17"/><line x1="17" y1="17" x2="22" y2="17"/><line x1="17" y1="7" x2="22" y2="7"/></svg>
-          </div>
+          <div class="gallery-card-icon" style="display:none"></div>
+          <img src="StudentWork7.png" alt="Cinematography student work" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;">
           <div class="gallery-card-tag">Cinematography</div>
           <div class="gallery-label">Short Film</div>
         </div>
 
         <!-- 7 · Motion Graphics -->
         <div class="gallery-card gc-motion">
-          <div class="gallery-card-icon">
-            <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
-          </div>
+          <div class="gallery-card-icon" style="display:none"></div>
+          <img src="StudentWork8.png" alt="Motion Graphics student work" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;">
           <div class="gallery-card-tag">Motion Graphics</div>
           <div class="gallery-label">Title Sequence</div>
         </div>
 
         <!-- 8 · Branding -->
         <div class="gallery-card gc-branding">
-          <div class="gallery-card-icon">
-            <svg viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
-          </div>
+          <div class="gallery-card-icon" style="display:none"></div>
+          <img src="StudentWork9.png" alt="Branding student work" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;">
           <div class="gallery-card-tag">Branding</div>
           <div class="gallery-label">Package Design</div>
         </div>
 
         <!-- 9 · Visual Communication -->
         <div class="gallery-card gc-graphic">
-          <div class="gallery-card-icon">
-            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-          </div>
+          <div class="gallery-card-icon" style="display:none"></div>
+          <img src="StudentWork10.png" alt="Visual Communication student work" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;">
           <div class="gallery-card-tag">Visual Comm</div>
           <div class="gallery-label">Campaign Art</div>
         </div>
 
         <!-- 10 · Typography -->
         <div class="gallery-card gc-animation">
-          <div class="gallery-card-icon">
-            <svg viewBox="0 0 24 24"><polyline points="4,7 4,4 20,4 20,7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
-          </div>
+          <div class="gallery-card-icon" style="display:none"></div>
+          <img src="Studentwork11.png" alt="Typography student work" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;">
           <div class="gallery-card-tag">Typography</div>
           <div class="gallery-label">Type Poster</div>
         </div>
@@ -2837,7 +2795,7 @@
 
         <!-- 1 -->
         <div class="alumni-card">
-          <div class="alumni-card-bg"></div>
+          <div class="alumni-card-bg" style="background-image:url('AluminiDemo1.png');"></div>
           <div class="alumni-card-overlay"></div>
           <div class="alumni-card-content">
             <div class="alumni-card-label">Graphic Design · 2021</div>
@@ -2849,7 +2807,7 @@
 
         <!-- 2 -->
         <div class="alumni-card">
-          <div class="alumni-card-bg"></div>
+          <div class="alumni-card-bg" style="background-image:url('AluminiDemo2.png');"></div>
           <div class="alumni-card-overlay"></div>
           <div class="alumni-card-content">
             <div class="alumni-card-label">3D Animation · 2020</div>
@@ -2861,7 +2819,7 @@
 
         <!-- 3 -->
         <div class="alumni-card">
-          <div class="alumni-card-bg"></div>
+          <div class="alumni-card-bg" style="background-image:url('AluminiDemo3.png');"></div>
           <div class="alumni-card-overlay"></div>
           <div class="alumni-card-content">
             <div class="alumni-card-label">Interior Design · 2022</div>
@@ -2873,7 +2831,7 @@
 
         <!-- 4 -->
         <div class="alumni-card">
-          <div class="alumni-card-bg"></div>
+          <div class="alumni-card-bg" style="background-image:url('AluminiDemo4.png');"></div>
           <div class="alumni-card-overlay"></div>
           <div class="alumni-card-content">
             <div class="alumni-card-label">Visual Communication · 2021</div>
@@ -2885,7 +2843,7 @@
 
         <!-- 5 -->
         <div class="alumni-card">
-          <div class="alumni-card-bg"></div>
+          <div class="alumni-card-bg" style="background-image:url('AluminiDemo5.png');"></div>
           <div class="alumni-card-overlay"></div>
           <div class="alumni-card-content">
             <div class="alumni-card-label">Arch Visualisation · 2023</div>
@@ -2897,13 +2855,37 @@
 
         <!-- 6 -->
         <div class="alumni-card">
-          <div class="alumni-card-bg"></div>
+          <div class="alumni-card-bg" style="background-image:url('AluminiDemo6.png');"></div>
           <div class="alumni-card-overlay"></div>
           <div class="alumni-card-content">
             <div class="alumni-card-label">Short Courses · 2022</div>
             <div class="alumni-card-name">Brian<br>Mugisha</div>
             <div class="alumni-card-role">Motion Designer</div>
             <span class="alumni-card-co">NTV Uganda</span>
+          </div>
+        </div>
+
+        <!-- 7 -->
+        <div class="alumni-card">
+          <div class="alumni-card-bg" style="background-image:url('AluminiDemo7.png');"></div>
+          <div class="alumni-card-overlay"></div>
+          <div class="alumni-card-content">
+            <div class="alumni-card-label">Photography · 2023</div>
+            <div class="alumni-card-name">Sarah<br>Namukasa</div>
+            <div class="alumni-card-role">Commercial Photographer</div>
+            <span class="alumni-card-co">Freemind Uganda</span>
+          </div>
+        </div>
+
+        <!-- 8 -->
+        <div class="alumni-card">
+          <div class="alumni-card-bg" style="background-image:url('AluminiDemo8.png');"></div>
+          <div class="alumni-card-overlay"></div>
+          <div class="alumni-card-content">
+            <div class="alumni-card-label">Graphic Design · 2022</div>
+            <div class="alumni-card-name">Moses<br>Byaruhanga</div>
+            <div class="alumni-card-role">UI/UX Designer</div>
+            <span class="alumni-card-co">Andela</span>
           </div>
         </div>
 
