@@ -1,0 +1,3764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Artfield Institute of Design</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;900&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Barlow', 'Segoe UI', Arial, sans-serif; color: #fff; overflow-x: hidden; background: #0d0d0d; }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; height: auto; }
+
+    :root {
+      --teal:       #00a89e;
+      --teal-dark:  #007f77;
+      --orange:     #f26522;
+      --orange-dk:  #d4511a;
+      --ann-h:      44px;
+      --nav-h:      76px;
+    }
+
+    /* =========================================================
+       ANNOUNCEMENT BAR — Logo.PNG as textured bg
+    ========================================================= */
+    #ann-bar {
+      position: fixed; top: 0; left: 0; width: 100%;
+      height: var(--ann-h); z-index: 1100;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 500; letter-spacing: .4px;    
+      overflow: hidden; color: #fff;
+      transition: height .3s, opacity .3s;
+      background:
+        linear-gradient(rgba(0,168,158,.9), rgba(0,168,158,.9)),
+        url('./Logo.PNG') center / cover no-repeat;
+    }
+    #ann-bar.gone { height: 0; opacity: 0; pointer-events: none; }
+    .ann-inner { display: flex; align-items: center; gap: 12px; padding: 0 52px 0 16px; white-space: nowrap; }
+    .ann-badge {
+      background: var(--orange); color: #fff; font-size: 10px; font-weight: 800;
+      padding: 2px 9px; border-radius: 3px; letter-spacing: 1px;
+      text-transform: uppercase; flex-shrink: 0;
+    }
+    .ann-cta {
+      display: inline-flex; align-items: center;
+      background: #fff; color: var(--orange);
+      border: 2px solid #fff;
+      padding: 4px 14px; border-radius: 3px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 11px; font-weight: 800; letter-spacing: 1.5px;
+      text-transform: uppercase; white-space: nowrap;
+      flex-shrink: 0; text-decoration: none;
+      transition: background .2s, color .2s;
+    }
+    .ann-cta:hover { background: transparent; color: #fff; }
+    #ann-close {
+      position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+      background: none; border: none; color: #fff; font-size: 18px;
+      cursor: pointer; opacity: .7; padding: 4px 6px; transition: opacity .2s;
+    }
+    #ann-close:hover { opacity: 1; }
+
+    /* =========================================================
+       NAVBAR
+    ========================================================= */
+    #navbar {
+      position: fixed; top: var(--ann-h); left: 0; width: 100%;
+      height: var(--nav-h); z-index: 1000;
+      transition: top .3s, background .4s ease, box-shadow .4s ease;
+    }
+    #navbar.at-top   { background: transparent; }
+    #navbar.scrolled {
+      background: #fff;
+      box-shadow: 0 2px 20px rgba(0,0,0,.12);
+    }
+
+    /* Logo text — white on transparent, teal on scrolled white bg */
+    .logo-name { color: #fff; transition: color .4s ease; }
+    .logo-sub  { color: rgba(255,255,255,.6); transition: color .4s ease; }
+    #navbar.scrolled .logo-name { color: var(--teal); }
+    #navbar.scrolled .logo-sub  { color: rgba(0,168,158,.6); }
+
+    /* Nav links — white on transparent, dark on scrolled */
+    .nav-link { transition: color .4s ease; }
+    #navbar.scrolled .nav-link { color: #1a1a1a; }
+    #navbar.scrolled .nav-link:hover { color: var(--teal); }
+    #navbar.scrolled .nav-link::after { background: var(--teal); }
+
+    /* Hamburger bars — white on transparent, dark on scrolled */
+    .hamburger span { transition: background .4s ease, transform .3s, opacity .3s; }
+    #navbar.scrolled .hamburger span { background: #1a1a1a; }
+    #navbar.no-ann   { top: 0; }
+
+    .nav-inner {
+      max-width: 1400px; margin: 0 auto; height: 100%;
+      display: flex; align-items: center; padding: 0 36px; gap: 32px;
+    }
+
+    /* Logo with image */
+    .nav-logo { flex-shrink: 0; display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .nav-logo img.logo-mark { height: 42px; width: auto; }
+    .nav-logo-text { display: flex; flex-direction: column; line-height: 1.1; }
+    .logo-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 22px; font-weight: 900; letter-spacing: .5px;
+    }
+    .logo-sub {
+      font-size: 9px; font-weight: 600; letter-spacing: 2px;
+      text-transform: uppercase; margin-top: 1px;
+    }
+
+    /* Desktop nav links */
+    .nav-links {
+      flex: 1; display: flex; align-items: center;
+      justify-content: center; list-style: none; gap: 0; height: 100%;
+    }
+    .nav-item { position: relative; height: 100%; display: flex; align-items: center; }
+    .nav-link {
+      display: flex; align-items: center; gap: 4px;
+      padding: 0 15px; height: 100%;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 14px; font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase; color: rgba(255,255,255,.85);
+      cursor: pointer; white-space: nowrap;
+      background: none; border: none;
+      position: relative; transition: color .2s;
+    }
+    .nav-link:hover { color: #fff; }
+    .nav-link::after {
+      content: ''; position: absolute; bottom: 0; left: 15px; right: 15px;
+      height: 3px; background: var(--teal);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform .22s; border-radius: 2px 2px 0 0;
+    }
+    .nav-link:hover::after, .nav-item.active > .nav-link::after { transform: scaleX(1); }
+    .nav-arrow { font-size: 9px; transition: transform .2s; opacity: .6; }
+    .nav-item.open > .nav-link .nav-arrow { transform: rotate(180deg); }
+
+    /* Dropdown */
+    .dropdown {
+      position: absolute; top: 100%; left: 0; min-width: 220px;
+      background: #111; border-top: 3px solid var(--teal);
+      border-radius: 0 0 8px 8px; box-shadow: 0 10px 36px rgba(0,0,0,.5);
+      list-style: none; padding: 6px 0;
+      opacity: 0; transform: translateY(-6px); pointer-events: none;
+      transition: opacity .2s, transform .2s; z-index: 999;
+    }
+    .nav-item.open > .dropdown { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    .dropdown li a {
+      display: block; padding: 11px 20px;
+      font-family: 'Barlow', sans-serif; font-size: 13px; font-weight: 500;
+      letter-spacing: .4px; color: rgba(255,255,255,.7);
+      transition: background .15s, color .15s; white-space: nowrap;
+    }
+    .dropdown li a:hover { background: rgba(255,255,255,.06); color: #fff; }
+
+    /* ---- CTA buttons — color-swap on hover ---- */
+    .nav-actions { display: flex; align-items: center; gap: 0; flex-shrink: 0; }
+
+    .btn-apply {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: var(--teal); color: #fff; border: 2px solid var(--teal);
+      padding: 0 24px; height: 44px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px; font-weight: 800; letter-spacing: 2px;
+      text-transform: uppercase; cursor: pointer; white-space: nowrap;
+      transition: background .25s, color .25s;
+    }
+    .btn-apply:hover { background: transparent; color: var(--teal); }
+
+    .btn-book {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: #fff; color: #0d0d0d; border: 2px solid #fff;
+      padding: 0 20px; height: 44px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px; font-weight: 800; letter-spacing: 2px;
+      text-transform: uppercase; cursor: pointer; white-space: nowrap;
+      transition: background .25s, color .25s;
+    }
+    .btn-book:hover { background: transparent; color: #fff; }
+
+    /* Hamburger */
+    .hamburger {
+      display: none; flex-direction: column; justify-content: center;
+      align-items: center; width: 40px; height: 40px;
+      background: none; border: none; cursor: pointer;
+      gap: 5px; flex-shrink: 0; margin-left: 8px;
+    }
+    .hamburger span {
+      display: block; width: 24px; height: 2px;
+      border-radius: 2px; background: #fff; transition: transform .3s, opacity .3s;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* =========================================================
+       MOBILE MENU
+    ========================================================= */
+    #mobile-menu {
+      display: none; position: fixed; left: 0; width: 100%;
+      top: calc(var(--ann-h) + var(--nav-h));
+      background: #0d0d0d; z-index: 999;
+      overflow-y: auto; max-height: calc(100vh - var(--nav-h));
+      box-shadow: 0 8px 32px rgba(0,0,0,.5);
+      transform: translateY(-8px); opacity: 0; pointer-events: none;
+      transition: transform .28s, opacity .28s;
+    }
+    #mobile-menu.open { transform: translateY(0); opacity: 1; pointer-events: auto; }
+    .mob-list { list-style: none; padding: 8px 0 16px; }
+    .mob-item { border-bottom: 1px solid rgba(255,255,255,.08); }
+    .mob-link {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 15px 24px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 14px; font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase; color: rgba(255,255,255,.8);
+      cursor: pointer; background: none; border: none; width: 100%;
+      text-align: left; text-decoration: none; transition: color .15s;
+    }
+    .mob-link:hover { color: #fff; }
+    .mob-chevron { font-size: 10px; transition: transform .25s; opacity: .5; }
+    .mob-item.open > .mob-link .mob-chevron { transform: rotate(180deg); }
+    .mob-sub {
+      list-style: none; max-height: 0; overflow: hidden;
+      transition: max-height .28s; background: rgba(255,255,255,.03);
+    }
+    .mob-sub.open { max-height: 500px; }
+    .mob-sub li a {
+      display: block; padding: 11px 24px 11px 40px;
+      font-family: 'Barlow', sans-serif; font-size: 13px; font-weight: 500;
+      letter-spacing: .4px; color: rgba(255,255,255,.55);
+      transition: color .15s, background .15s;
+    }
+    .mob-sub li a:hover { color: #fff; background: rgba(255,255,255,.05); }
+    .mob-cta-wrap { padding: 16px 24px 32px; display: flex; flex-direction: column; gap: 10px; }
+    .btn-apply-mob {
+      display: block; width: 100%; text-align: center;
+      background: var(--teal); color: #fff; border: 2px solid var(--teal);
+      padding: 13px 22px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase;
+      cursor: pointer; text-decoration: none; transition: background .25s, color .25s;
+    }
+    .btn-apply-mob:hover { background: transparent; color: var(--teal); }
+    .btn-book-mob {
+      display: block; width: 100%; text-align: center;
+      background: #fff; color: #0d0d0d; border: 2px solid #fff;
+      padding: 13px 22px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase;
+      cursor: pointer; text-decoration: none; transition: background .25s, color .25s;
+    }
+    .btn-book-mob:hover { background: transparent; color: #fff; }
+
+    /* =========================================================
+       HERO
+    ========================================================= */
+    #hero {
+      position: relative; min-height: 100vh;
+      display: flex; align-items: flex-end; overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+    }
+    /* Video fills the full hero background — no cropping, no scaling */
+    .hero-bg video {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center center;
+      z-index: 0;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+    }
+    /* Dark overlay so text stays readable over the video */
+    .hero-bg::before {
+      content: ''; position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(
+        rgba(0,20,18,.60) 0%,
+        rgba(0,40,36,.48) 60%,
+        rgba(0,15,13,.72) 100%
+      );
+    }
+    .hero-bg::after {
+      content: ''; position: absolute; inset: 0; z-index: 2;
+      background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.35) 100%);
+    }
+
+    .hero-content {
+      position: relative; z-index: 3;
+      padding: calc(var(--ann-h) + var(--nav-h) + 24px) 32px 48px;
+      max-width: 760px; margin: 0 auto; text-align: center; width: 100%;
+    }
+
+    /* Inter — reliable across all screen sizes */
+    .hero-h1 {
+      font-family: 'Inter', 'Barlow Condensed', sans-serif;
+      font-size: clamp(22px, 3.2vw, 42px);
+      font-weight: 800; line-height: 1.15; letter-spacing: .5px;
+      text-transform: uppercase; color: var(--teal); margin-bottom: 18px;
+      text-shadow: 0 2px 16px rgba(0,0,0,.7);
+    }
+    .hero-h1::before {
+      content: ''; display: block; width: 36px; height: 3px;
+      background: var(--orange); border-radius: 2px;
+      margin: 0 auto 16px;
+    }
+    .hero-h1 .hl { color: var(--orange); }
+    /* location line — teal, underlined */
+    .hero-h1 .loc {
+      color: var(--teal);
+      text-decoration: underline;
+      text-underline-offset: 5px;
+      text-decoration-thickness: 2px;
+    }
+
+    .hero-sub {
+      font-family: 'Barlow', sans-serif;
+      font-size: clamp(13px, 1.2vw, 15px);
+      font-weight: 400; color: rgba(255,255,255,.8);
+      letter-spacing: .4px; line-height: 1.65;
+      max-width: 480px; margin: 0 auto 32px;
+      text-shadow: 0 1px 8px rgba(0,0,0,.4);
+    }
+
+    /* Hero CTA buttons — same color-swap */
+    .hero-actions { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
+
+    .hero-btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--orange); color: #fff; border: 2px solid var(--orange);
+      padding: 13px 32px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase;
+      cursor: pointer; text-decoration: none; transition: background .25s, color .25s;
+    }
+    .hero-btn-primary:hover { background: transparent; color: var(--orange); }
+
+    .hero-btn-secondary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: transparent; color: #fff; border: 2px solid rgba(255,255,255,.65);
+      padding: 13px 28px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase;
+      cursor: pointer; text-decoration: none; transition: background .25s, color .25s, border-color .25s;
+    }
+    .hero-btn-secondary:hover { background: #fff; color: #0d0d0d; border-color: #fff; }
+
+    /* Stats strip */
+    .hero-stats {
+      display: flex; align-items: center; justify-content: center;
+      gap: 32px; margin-top: 28px; padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,.18); flex-wrap: wrap;
+    }
+    .hero-stat { display: flex; flex-direction: column; align-items: center; gap: 3px; position: relative; }
+    /* orange vertical divider between stats */
+    .hero-stat + .hero-stat::before {
+      content: ''; position: absolute; left: calc(-16px - 1px); top: 10%; bottom: 10%;
+      width: 1px; background: rgba(242,101,34,.4);
+    }
+    .stat-icon { font-size: 16px; }
+    .stat-num {
+      font-family: 'Inter', 'Barlow Condensed', sans-serif;
+      font-size: clamp(16px, 2vw, 22px); font-weight: 800; color: #fff;
+      letter-spacing: -.3px; line-height: 1;
+      text-shadow: 0 2px 10px rgba(0,0,0,.4);
+    }
+    .stat-label {
+      font-family: 'Inter', 'Barlow', sans-serif;
+      font-size: clamp(8px, 1vw, 10px); color: rgba(255,255,255,.6);
+      letter-spacing: 1px; text-transform: uppercase; font-weight: 500;
+    }
+
+    /* =========================================================
+       CHATBOT
+    ========================================================= */
+    #af-chat-btn {
+      position: fixed; bottom: 28px; right: 28px;
+      width: 56px; height: 56px; border-radius: 50%;
+      background: #ffffff; border: 2px solid #e0e0e0;
+      cursor: pointer; box-shadow: 0 4px 20px rgba(0,0,0,0.18);
+      display: flex; align-items: center; justify-content: center;
+      transition: transform .2s, box-shadow .2s, background .25s; z-index: 9999;
+      overflow: hidden;
+    }
+    #af-chat-btn:hover { transform: scale(1.08); background: #f5f5f5; box-shadow: 0 6px 28px rgba(0,0,0,0.25); }
+    #af-chat-btn img { width: 36px; height: 36px; object-fit: contain; }
+
+    #af-chat-widget {
+      position: fixed; bottom: 96px; right: 28px;
+      width: 348px; max-height: 540px; border-radius: 12px;
+      background: #fff; box-shadow: 0 8px 40px rgba(0,0,0,.22);
+      display: flex; flex-direction: column; overflow: hidden; z-index: 9998;
+      transform: scale(0.9) translateY(16px); opacity: 0; pointer-events: none;
+      transition: transform .22s cubic-bezier(.4,0,.2,1), opacity .22s;
+    }
+    #af-chat-widget.open { transform: scale(1) translateY(0); opacity: 1; pointer-events: all; }
+
+    .af-header {
+      background: #0d0d0d; padding: 12px 14px;
+      display: flex; align-items: center; gap: 10px; flex-shrink: 0;
+    }
+    .af-avatar {
+      width: 40px; height: 40px; border-radius: 50%; background: #ffffff;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; overflow: hidden;
+    }
+    .af-avatar img { width: 28px; height: 28px; object-fit: contain; }
+    .af-header-text { flex: 1; min-width: 0; }
+    .af-header-text h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      color: #fff; font-size: 15px; font-weight: 800; letter-spacing: .5px;
+      line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .af-header-text p { color: rgba(255,255,255,.55); font-size: 11px; margin-top: 2px; }
+    .af-status-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: #4ade80;
+      border: 2px solid #0d0d0d;
+      display: inline-block; vertical-align: middle; margin-right: 4px; position: relative; top: -1px;
+    }
+    .af-hdr-btn {
+      background: none; border: none; cursor: pointer; color: rgba(255,255,255,.5);
+      display: flex; align-items: center; justify-content: center;
+      width: 30px; height: 30px; border-radius: 50%;
+      transition: background .15s, color .15s; flex-shrink: 0;
+    }
+    .af-hdr-btn:hover { background: rgba(255,255,255,.1); color: #fff; }
+    .af-hdr-btn svg { width: 17px; height: 17px; fill: currentColor; }
+
+    /* Close button — prominent X, matches reference */
+    #af-close-btn {
+      background: rgba(255,255,255,.18);
+      color: #fff;
+      border: 1.5px solid rgba(255,255,255,.3);
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      transition: background .15s, transform .12s, box-shadow .15s;
+    }
+    #af-close-btn:hover {
+      background: #fff;
+      color: #0d0d0d;
+      border-color: #fff;
+      transform: rotate(90deg) scale(1.1);
+      box-shadow: 0 2px 10px rgba(0,0,0,.25);
+    }
+    #af-close-btn:active {
+      transform: rotate(90deg) scale(.93);
+    }
+    #af-close-btn svg { width: 15px; height: 15px; }
+
+    #af-reg-card {
+      display: flex; flex-direction: column;
+      padding: 16px 16px 12px; flex-shrink: 0; border-bottom: 1px solid #eee;
+    }
+    #af-reg-card.af-hidden { display: none; }
+    .af-reg-intro { margin-bottom: 14px; }
+    .af-reg-intro p {
+      font-family: 'Barlow', sans-serif; font-size: 13px; color: #333; line-height: 1.55;
+    }
+    .af-reg-fields { display: flex; flex-direction: column; gap: 10px; }
+    .af-field-wrap { display: flex; flex-direction: column; gap: 4px; }
+    .af-field-wrap input {
+      border: 1.5px solid #ddd; border-radius: 6px; padding: 10px 13px;
+      font-family: 'Barlow', sans-serif; font-size: 13.5px; outline: none;
+      transition: border-color .2s; width: 100%;
+    }
+    .af-field-wrap input:focus { border-color: var(--teal); }
+    .af-field-wrap input.af-invalid { border-color: #e53935; }
+    .af-field-err { font-size: 11px; color: #e53935; min-height: 14px; }
+
+    /* Submit — color-swap */
+    #af-reg-submit {
+      background: var(--teal); color: #fff; border: 2px solid var(--teal);
+      padding: 11px 20px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase;
+      cursor: pointer; margin-top: 4px; width: 100%; transition: background .25s, color .25s;
+    }
+    #af-reg-submit:hover { background: transparent; color: var(--teal); }
+    #af-reg-submit:disabled { background: #aaa; border-color: #aaa; color: #fff; cursor: not-allowed; }
+    #af-input-bar-wrap.af-hidden { display: none; }
+
+    #af-messages {
+      flex: 1; overflow-y: auto; padding: 12px 12px 6px;
+      display: flex; flex-direction: column; gap: 10px; scroll-behavior: smooth;
+    }
+    #af-messages::-webkit-scrollbar { width: 4px; }
+    #af-messages::-webkit-scrollbar-thumb { background: #ddd; border-radius: 4px; }
+
+    .af-msg { display: flex; gap: 7px; align-items: flex-end; max-width: 100%; }
+    .af-msg.bot  { align-self: flex-start; }
+    .af-msg.user { align-self: flex-end; flex-direction: row-reverse; }
+    .af-bubble {
+      max-width: 75%; padding: 10px 13px; border-radius: 14px;
+      font-family: 'Barlow', sans-serif; font-size: 13.5px; line-height: 1.55; word-break: break-word;
+    }
+    .af-msg.bot  .af-bubble { background: #f1f1f1; color: #1a1a1a; border-bottom-left-radius: 3px; }
+    .af-msg.user .af-bubble { background: var(--teal); color: #fff; border-bottom-right-radius: 3px; }
+    .af-bubble a { color: inherit; text-decoration: underline; }
+
+    .af-mini-avatar {
+      width: 28px; height: 28px; border-radius: 50%; background: #ffffff;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; overflow: hidden;
+    }
+    .af-mini-avatar img { width: 18px; height: 18px; object-fit: contain; }
+    .af-msg.user .af-mini-avatar { background: #555; }
+    .af-user-init {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12px; font-weight: 800; color: #fff;
+    }
+
+    .af-typing { display: flex; gap: 5px; align-items: center; padding: 3px 5px; }
+    .af-typing span {
+      width: 7px; height: 7px; background: #ccc; border-radius: 50%;
+      animation: af-bounce 1.2s infinite ease-in-out;
+    }
+    .af-typing span:nth-child(2) { animation-delay: .2s; }
+    .af-typing span:nth-child(3) { animation-delay: .4s; }
+    @keyframes af-bounce {
+      0%, 80%, 100% { transform: translateY(0); }
+      40% { transform: translateY(-6px); }
+    }
+
+    .af-quick-replies { display: flex; flex-wrap: wrap; gap: 7px; padding: 4px 10px 8px; }
+    .af-qr-btn {
+      background: #fff; border: 1.5px solid #ddd; color: #1a1a1a;
+      border-radius: 20px; padding: 6px 12px;
+      font-family: 'Barlow', sans-serif; font-size: 12px; font-weight: 500;
+      cursor: pointer; transition: background .2s, border-color .2s, color .2s; white-space: nowrap;
+    }
+    .af-qr-btn:hover { background: var(--teal); border-color: var(--teal); color: #fff; }
+
+    .af-input-bar {
+      display: flex; align-items: center; gap: 8px;
+      padding: 8px 10px; border-top: 1px solid #eee; flex-shrink: 0;
+    }
+    #af-input {
+      flex: 1; min-width: 0; border: 1.5px solid #ddd; border-radius: 24px;
+      padding: 9px 14px; font-family: 'Barlow', sans-serif; font-size: 13.5px;
+      outline: none; transition: border-color .2s;
+    }
+    #af-input:focus { border-color: var(--teal); }
+    #af-send-btn {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: var(--teal); border: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background .2s; flex-shrink: 0;
+    }
+    #af-send-btn:hover { background: var(--teal-dark); }
+    #af-send-btn svg { width: 16px; height: 16px; fill: #fff; }
+
+    .af-footer { text-align: center; font-size: 10.5px; color: #bbb; padding: 4px 0 7px; flex-shrink: 0; }
+    .af-footer a { color: var(--teal); }
+
+    #af-confirm-clear {
+      display: none; position: absolute; inset: 0; background: rgba(0,0,0,.5);
+      align-items: center; justify-content: center; z-index: 10; border-radius: 12px;
+    }
+    #af-confirm-clear.show { display: flex; }
+    .af-confirm-box {
+      background: #fff; border-radius: 10px; padding: 22px 24px;
+      max-width: 280px; width: 90%; text-align: center;
+      box-shadow: 0 6px 24px rgba(0,0,0,.2);
+    }
+    .af-confirm-box p {
+      font-family: 'Barlow', sans-serif; font-size: 14px; color: #222;
+      line-height: 1.5; margin-bottom: 16px;
+    }
+    .af-confirm-box p strong { color: var(--teal); }
+    .af-confirm-actions { display: flex; gap: 10px; justify-content: center; }
+    .af-confirm-actions button {
+      border: none; padding: 9px 22px;
+      font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 700;
+      cursor: pointer; transition: opacity .15s;
+    }
+    .af-confirm-actions button:hover { opacity: .85; }
+    #af-confirm-yes { background: var(--teal); color: #fff; }
+    #af-confirm-no  { background: #eee; color: #444; }
+
+    /* =========================================================
+       RESPONSIVE
+    ========================================================= */
+    @media (max-width: 1024px) {
+      .nav-link { padding: 0 10px; font-size: 13px; }
+      .btn-book, .btn-apply { padding: 0 14px; font-size: 12px; }
+    }
+    @media (max-width: 860px) {
+      .nav-links { display: none; }
+      .btn-book { display: none; }
+      .hamburger { display: flex; }
+      #mobile-menu { display: block; }
+      .nav-inner { padding: 0 20px; }
+    }
+    @media (max-width: 768px) {
+      #af-chat-widget { width: 320px; right: 16px; bottom: 90px; }
+      #af-chat-btn { bottom: 22px; right: 16px; }
+    }
+    @media (max-width: 600px) {
+      #af-chat-btn { bottom: 16px; right: 14px; width: 46px; height: 46px; }
+      #af-chat-btn img { width: 28px; height: 28px; }
+    }
+    @media (max-width: 500px) {
+      #af-chat-widget { width: calc(100vw - 24px); max-height: 75vh; bottom: 84px; right: 12px; left: 12px; }
+      #af-chat-btn { bottom: 20px; right: 16px; width: 50px; height: 50px; }
+    }
+
+    :focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+
+    /* =========================================================
+       LOADING SCREEN
+    ========================================================= */
+    #loader {
+      position: fixed; inset: 0; z-index: 99999;
+      background: #000;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      transition: transform .8s cubic-bezier(.76,0,.24,1);
+    }
+    #loader.hide { transform: translateY(-100%); }
+
+    .loader-corner {
+      position: absolute;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12px; letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,1);
+    }
+    .lc-tl { top: 22px; left: 28px; }
+    .lc-tr { top: 22px; right: 28px; }
+    .lc-bl { bottom: 22px; left: 28px; }
+    .lc-br { bottom: 22px; right: 28px;
+             display: flex; align-items: center; gap: 10px; }
+
+    .loader-cross {
+      position: absolute;
+      width: 14px; height: 14px; opacity: .3;
+    }
+    .loader-cross::before, .loader-cross::after {
+      content: ''; position: absolute; background: #fff;
+    }
+    .loader-cross::before { width: 100%; height: 1px; top: 50%; left: 0; }
+    .loader-cross::after  { width: 1px; height: 100%; left: 50%; top: 0; }
+    .lx-l { left: 32px;  top: 50%; transform: translateY(-50%); }
+    .lx-r { right: 32px; top: 50%; transform: translateY(-50%); }
+
+    /* ── Pencil draw text ── */
+    .loader-draw { text-align: center; }
+    .loader-draw svg text {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 48px;
+      font-weight: 800;
+      letter-spacing: 6px;
+      fill: none;
+      stroke: #fff;
+      stroke-width: 1.2px;
+    }
+    .draw-line1 {
+      stroke-dasharray: 600;
+      stroke-dashoffset: 600;
+      animation: draw-text 1s ease forwards 0s;
+    }
+    .draw-line2 {
+      stroke-dasharray: 700;
+      stroke-dashoffset: 700;
+      animation: draw-text 1s ease forwards 0.3s;
+    }
+    @keyframes draw-text {
+      0%   { stroke-dashoffset: 600; fill: none; }
+      80%  { fill: none; }
+      100% { stroke-dashoffset: 0; fill: #fff; }
+    }
+    .loader-text { display: none; }
+    .loader-text::before {
+      color: #00a89e;
+      clip-path: polygon(0 0, 100% 0, 100% 38%, 0 38%);
+      animation: ld-glitch-top 2.5s infinite;
+    }
+    .loader-text::after {
+      color: #f26522;
+      clip-path: polygon(0 62%, 100% 62%, 100% 100%, 0 100%);
+      animation: ld-glitch-bot 2s infinite;
+    }
+    .ld-slice {
+      position: absolute; left: 0; width: 100%; background: #000;
+    }
+    .ld-s1 { height: 3px; top: 30%; animation: ld-sm 3s infinite 0s; }
+    .ld-s2 { height: 2px; top: 55%; animation: ld-sm 3s infinite .4s; }
+    .ld-s3 { height: 2px; top: 70%; animation: ld-sm 3s infinite .8s; }
+
+    @keyframes ld-glitch {
+      0%,90%,100% { transform: translate(0); }
+      91%  { transform: translate(-3px,1px); }
+      93%  { transform: translate(3px,-1px); }
+      95%  { transform: translate(-2px,2px); }
+      97%  { transform: translate(2px,-2px); }
+    }
+    @keyframes ld-glitch-top {
+      0%,85%,100% { transform: translateX(0); opacity: 0; }
+      86% { transform: translateX(-4px); opacity: .9; }
+      88% { transform: translateX(4px);  opacity: .8; }
+      90% { transform: translateX(0);    opacity: 0; }
+    }
+    @keyframes ld-glitch-bot {
+      0%,80%,100% { transform: translateX(0); opacity: 0; }
+      81% { transform: translateX(5px);  opacity: .85; }
+      83% { transform: translateX(-5px); opacity: .75; }
+      85% { transform: translateX(0);    opacity: 0; }
+    }
+    @keyframes ld-sm {
+      0%,89%,100% { opacity: 0; }
+      90%,93% { opacity: 1; }
+      95% { opacity: 0; }
+    }
+
+    .loader-sub {
+      margin-top: 16px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px; letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #fff;
+      animation: ld-pulse 2s infinite;
+    }
+    @keyframes ld-pulse {
+      0%,100% { opacity: .35; }
+      50%     { opacity: .8; }
+    }
+
+    .ld-progress-wrap {
+      width: 160px; height: 2px;
+      background: rgba(255,255,255,.12);
+      overflow: hidden;
+    }
+    .ld-progress-bar {
+      height: 100%; background: #fff; width: 0%;
+      animation: ld-fill 2.4s cubic-bezier(.4,0,.2,1) forwards;
+    }
+    @keyframes ld-fill {
+      0%   { width: 0%; }
+      40%  { width: 45%; }
+      75%  { width: 78%; }
+      95%  { width: 95%; }
+      100% { width: 100%; }
+    }
+
+    .ld-scanlines {
+      position: absolute; inset: 0; pointer-events: none;
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px, transparent 3px,
+        rgba(0,0,0,.07) 3px, rgba(0,0,0,.07) 4px
+      );
+    }
+
+    /* =========================================================
+       BUTTON PRESS + ROTATION MICRO-ANIMATION
+       All interactive buttons get a scale-down + slight tilt on :active
+       and a gentle lift + tilt on :hover for a physical "click" feel
+    ========================================================= */
+
+    /* Navbar CTAs */
+    .btn-apply {
+      transform-origin: center center;
+      transform-style: preserve-3d;
+      perspective: 400px;
+      box-shadow: 0 6px 0 0 var(--teal-dark), 0 8px 16px rgba(0,168,158,.35);
+      transition: background .25s, color .25s, transform .12s ease, box-shadow .12s ease;
+    }
+    .btn-apply:hover  {
+      transform: translateY(-3px) rotate(1deg);
+      box-shadow: 0 9px 0 0 var(--teal-dark), 0 12px 24px rgba(0,168,158,.4);
+    }
+    .btn-apply:active {
+      transform: translateY(4px) scale(.97) rotate(-1deg);
+      box-shadow: 0 2px 0 0 var(--teal-dark), 0 2px 6px rgba(0,168,158,.25);
+    }
+
+    .btn-book {
+      transform-origin: center center;
+      transform-style: preserve-3d;
+      perspective: 400px;
+      box-shadow: 0 6px 0 0 #bbb, 0 8px 16px rgba(0,0,0,.2);
+      transition: background .25s, color .25s, transform .12s ease, box-shadow .12s ease;
+    }
+    .btn-book:hover  {
+      transform: translateY(-3px) rotate(-1deg);
+      box-shadow: 0 9px 0 0 #bbb, 0 12px 24px rgba(0,0,0,.25);
+    }
+    .btn-book:active {
+      transform: translateY(4px) scale(.97) rotate(1deg);
+      box-shadow: 0 2px 0 0 #bbb, 0 2px 6px rgba(0,0,0,.15);
+    }
+
+    .hero-btn-primary {
+      transition: background .25s, color .25s, transform .15s;
+    }
+    .hero-btn-primary:hover  { transform: translateY(-2px) rotate(1deg); }
+    .hero-btn-primary:active { transform: scale(.95) rotate(-2deg); }
+
+    .hero-btn-secondary {
+      transition: background .25s, color .25s, border-color .25s, transform .15s;
+    }
+    .hero-btn-secondary:hover  { transform: translateY(-2px) rotate(-1deg); }
+    .hero-btn-secondary:active { transform: scale(.95) rotate(2deg); }
+
+    /* Mobile CTA */
+    .btn-apply-mob {
+      box-shadow: 0 5px 0 0 var(--teal-dark), 0 7px 14px rgba(0,168,158,.3);
+      transition: background .25s, color .25s, transform .12s ease, box-shadow .12s ease;
+    }
+    .btn-apply-mob:hover  {
+      transform: scale(1.02) rotate(.8deg);
+      box-shadow: 0 8px 0 0 var(--teal-dark), 0 10px 20px rgba(0,168,158,.35);
+    }
+    .btn-apply-mob:active {
+      transform: translateY(4px) scale(.97) rotate(-1deg);
+      box-shadow: 0 1px 0 0 var(--teal-dark), 0 2px 6px rgba(0,168,158,.2);
+    }
+
+    .btn-book-mob {
+      box-shadow: 0 5px 0 0 #bbb, 0 7px 14px rgba(0,0,0,.18);
+      transition: background .25s, color .25s, transform .12s ease, box-shadow .12s ease;
+    }
+    .btn-book-mob:hover  {
+      transform: scale(1.02) rotate(-.8deg);
+      box-shadow: 0 8px 0 0 #bbb, 0 10px 20px rgba(0,0,0,.22);
+    }
+    .btn-book-mob:active {
+      transform: translateY(4px) scale(.97) rotate(1deg);
+      box-shadow: 0 1px 0 0 #bbb, 0 2px 6px rgba(0,0,0,.12);
+    }
+
+    /* CTA banner buttons */
+    .btn-cta-white {
+      transition: background .25s, color .25s, transform .15s;
+    }
+    .btn-cta-white:hover  { transform: translateY(-2px) rotate(1deg); }
+    .btn-cta-white:active { transform: scale(.95) rotate(-2deg); }
+
+    .btn-cta-outline {
+      transition: background .25s, color .25s, border-color .25s, transform .15s;
+    }
+    .btn-cta-outline:hover  { transform: translateY(-2px) rotate(-1deg); }
+    .btn-cta-outline:active { transform: scale(.95) rotate(2deg); }
+
+    /* Chatbot floating button — spin on press */
+    #af-chat-btn {
+      transition: transform .2s, box-shadow .2s, background .25s;
+    }
+    #af-chat-btn:hover  { transform: scale(1.1) rotate(10deg); background: #f5f5f5; }
+    #af-chat-btn:active { transform: scale(.93) rotate(-15deg); }
+
+    /* Chatbot submit button */
+    #af-reg-submit {
+      transition: background .25s, color .25s, transform .15s;
+    }
+    #af-reg-submit:hover  { transform: translateY(-1px) rotate(.8deg); }
+    #af-reg-submit:active { transform: scale(.96) rotate(-1.5deg); }
+
+    /* Send button — spin on press */
+    #af-send-btn {
+      transition: background .2s, transform .15s;
+    }
+    #af-send-btn:hover  { transform: scale(1.08) rotate(8deg); }
+    #af-send-btn:active { transform: scale(.92) rotate(-12deg); }
+
+    /* Hero responsive — tablet */
+    @media (max-width: 860px) {
+      .hero-content {
+        padding: calc(var(--ann-h) + var(--nav-h) + 20px) 28px 44px;
+        max-width: 100%;
+      }
+    }
+    .section-wrap { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+    .section-eyebrow {
+      font-family: 'Barlow', sans-serif;
+      font-size: 11px; font-weight: 700; letter-spacing: 2.5px;
+      text-transform: uppercase; color: var(--teal); margin-bottom: 10px;
+    }
+    .section-eyebrow::before {
+      content: ''; display: inline-block; vertical-align: middle;
+      width: 20px; height: 2px; background: var(--orange);
+      margin-right: 9px; border-radius: 1px;
+    }
+    .section-h2 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(26px, 3.5vw, 42px); font-weight: 900;
+      line-height: 1.08; letter-spacing: .3px; text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .section-p {
+      font-family: 'Barlow', sans-serif;
+      font-size: 15px; font-weight: 400; line-height: 1.7;
+      max-width: 560px; margin-bottom: 40px;
+    }
+
+    /* =========================================================
+       PROGRAMMES SECTION — Immersive scroll panels (ARTFX-style)
+    ========================================================= */
+
+    /* ── Section shell ── */
+    #courses {
+      background: #0a1210;
+      color: #fff;
+      padding: 0;
+    }
+
+    /* ── Anchor nav bar ── */
+    .prog-anchor-nav {
+      border-top: 1px solid rgba(255,255,255,.12);
+      border-bottom: 1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.35);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .prog-anchor-nav::-webkit-scrollbar { display: none; }
+    .prog-anchor-list {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      list-style: none;
+      padding: 0 24px;
+      min-width: max-content;
+      margin: 0 auto;
+    }
+    .prog-anchor-list li { display: flex; align-items: center; }
+    .prog-anchor-list li a {
+      display: block;
+      padding: 14px 18px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 11px; font-weight: 800; letter-spacing: 2.5px;
+      text-transform: uppercase; color: rgba(255,255,255,.55);
+      text-decoration: none; white-space: nowrap;
+      transition: color .2s;
+    }
+    .prog-anchor-list li a:hover { color: #fff; }
+    .prog-anchor-list li a.active { color: var(--teal); }
+    /* diamond separator */
+    .prog-anchor-sep {
+      display: inline-block;
+      width: 14px; height: 14px;
+      flex-shrink: 0;
+      opacity: .35;
+    }
+    .prog-anchor-sep svg { width: 100%; height: 100%; fill: var(--teal); display: block; }
+
+    /* ── Stats strip ── */
+    .prog-stats-strip {
+      background:
+        linear-gradient(rgba(10,18,16,.92), rgba(10,18,16,.92)),
+        radial-gradient(ellipse at 50% 0%, rgba(0,168,158,.18) 0%, transparent 70%);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      padding: 36px 48px;
+    }
+    .prog-stats-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      flex-wrap: wrap;
+    }
+    .prog-stat-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 0 48px;
+      position: relative;
+    }
+    /* vertical divider between items */
+    .prog-stat-item + .prog-stat-item::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 50%;
+      transform: translateY(-50%);
+      height: 36px; width: 1px;
+      background: rgba(255,255,255,.14);
+    }
+    .prog-stat-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      margin-bottom: 2px;
+    }
+    .prog-stat-icon svg {
+      width: 28px;
+      height: 28px;
+      fill: var(--teal);
+      filter: drop-shadow(0 2px 6px rgba(0,168,158,.35));
+    }
+    .prog-stat-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 32px; font-weight: 900; line-height: 1;
+      color: #fff; letter-spacing: -.5px;
+    }
+    .prog-stat-label {
+      font-family: 'Barlow', sans-serif;
+      font-size: 9px; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase; color: rgba(255,255,255,.4);
+    }
+
+    /* ── Section headline ── */
+    .prog-headline {
+      text-align: center;
+      padding: 72px 48px 56px;
+    }
+    .prog-headline .section-eyebrow { color: var(--teal); text-align: center; }
+    .prog-headline .section-h2 {
+      color: #fff; text-align: center; margin-bottom: 0;
+      font-size: clamp(32px, 4.5vw, 56px);
+    }
+
+    /* ── Parallax scroll container ── */
+    .prog-track {
+      position: relative;
+    }
+
+    /* ── Sticky viewport well — full screen, holds the bleed colour as bg ── */
+    .prog-sticky-well {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: hidden;
+      /* background colour is set per-panel via JS on the well itself */
+      background: #0d0d0d;
+      transition: background-color .6s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ── Individual programme card — INSET, not full viewport ── */
+    .prog-panel {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 65vw;
+      height: 55vh;
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: default;
+      will-change: transform;
+      box-shadow: 0 20px 80px rgba(0,0,0,.7);
+    }
+
+    /* Parallax background image layer — oversized to allow travel */
+    .prog-panel-bg {
+      position: absolute;
+      top: -20%; left: 0; right: 0;
+      height: 140%;
+      background-color: var(--panel-colour, #003d38);
+      background-image: var(--panel-img, none);
+      background-size: cover;
+      background-position: center center;
+      will-change: transform;
+    }
+
+    /* Dark overlay — splits the card into readable left/right halves */
+    .prog-panel-overlay {
+      position: absolute; inset: 0; z-index: 1;
+      background:
+        linear-gradient(to right,
+          rgba(0,0,0,.72) 0%,
+          rgba(0,0,0,.52) 42%,
+          rgba(0,0,0,.18) 100%
+        ),
+        linear-gradient(to top,
+          rgba(0,0,0,.70) 0%,
+          transparent 55%
+        );
+    }
+
+    /* Content row — bottom of card, two columns like the reference */
+    .prog-panel-content {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      z-index: 3;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 48px;
+      padding: 32px 44px 40px;
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .55s ease, transform .55s ease;
+    }
+    .prog-panel.is-active .prog-panel-content,
+    .prog-panel.in-view  .prog-panel-content {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Left col — category label + big title */
+    .prog-panel-left {
+      flex: 0 0 auto;
+      max-width: 420px;
+    }
+    .prog-cat {
+      font-family: 'Barlow', sans-serif;
+      font-size: 11px; font-weight: 700; letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--panel-accent, var(--orange));
+      margin-bottom: 10px;
+    }
+    .prog-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(36px, 5vw, 72px);
+      font-weight: 900; line-height: .9;
+      text-transform: uppercase; color: #fff;
+      letter-spacing: -1px;
+    }
+    .prog-title .prog-title-line2 {
+      color: #fff; /* second line stays white — image provides the colour */
+      display: block;
+    }
+
+    /* Right col — description + CTA */
+    .prog-panel-right {
+      flex: 0 0 420px;
+      max-width: 420px;
+      padding-bottom: 4px;
+    }
+    .prog-desc {
+      font-family: 'Barlow', sans-serif;
+      font-size: 14px; line-height: 1.72;
+      color: rgba(255,255,255,.85); margin-bottom: 24px;
+    }
+    .prog-cta {
+      display: inline-flex; align-items: center; gap: 10px;
+      border: 1.5px solid rgba(255,255,255,.8);
+      color: #fff; background: transparent;
+      padding: 12px 28px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 11px; font-weight: 800; letter-spacing: 2.5px;
+      text-transform: uppercase; text-decoration: none;
+      transition: background .22s, border-color .22s, color .22s;
+    }
+    .prog-cta:hover {
+      background: rgba(255,255,255,.15);
+      border-color: #fff;
+    }
+    .prog-cta svg { width: 13px; height: 13px; fill: currentColor; flex-shrink: 0; }
+
+    /* Progress dots — right edge */
+    .prog-dots {
+      position: absolute;
+      right: 24px; top: 50%;
+      transform: translateY(-50%);
+      z-index: 10;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .prog-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: rgba(255,255,255,.28);
+      border: 1px solid rgba(255,255,255,.4);
+      transition: background .3s, transform .3s;
+      cursor: pointer;
+    }
+    .prog-dot.active {
+      background: #fff;
+      transform: scale(1.5);
+    }
+
+    /* Scroll hint */
+    .prog-scroll-hint {
+      position: absolute;
+      bottom: 28px; left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      display: flex; flex-direction: column; align-items: center; gap: 5px;
+      opacity: 1; transition: opacity .4s;
+      pointer-events: none;
+    }
+    .prog-scroll-hint.hidden { opacity: 0; }
+    .prog-scroll-hint span {
+      font-family: 'Barlow', sans-serif;
+      font-size: 10px; font-weight: 700; letter-spacing: 2.5px;
+      text-transform: uppercase; color: rgba(255,255,255,.45);
+    }
+    .prog-scroll-hint svg {
+      width: 20px; height: 20px; fill: none;
+      stroke: rgba(255,255,255,.4); stroke-width: 2;
+      stroke-linecap: round; stroke-linejoin: round;
+      animation: bounce-down .9s ease-in-out infinite;
+    }
+    @keyframes bounce-down {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(6px); }
+    }
+
+    /* ── Responsive ── */
+    /* ── Responsive handled in unified block below ── */
+
+    /* legacy — keep course-tag for any other reference */
+    .course-tag {
+      display: inline-block;
+      font-family: 'Barlow', sans-serif;
+      font-size: 10px; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; color: var(--orange);
+      border: 1.5px solid var(--orange); padding: 3px 10px; border-radius: 20px;
+    }
+
+    /* =========================================================
+       STUDENT WORK / GALLERY — Poster Carousel
+    ========================================================= */
+    #gallery {
+      background: #0d0d0d;
+      color: #fff;
+      padding: 90px 0 80px;
+      overflow: hidden;
+    }
+    #gallery .section-wrap { padding: 0 48px; }
+    #gallery .section-eyebrow { color: var(--teal); }
+    #gallery .section-h2 { color: #fff; }
+    #gallery .section-p { color: rgba(255,255,255,.55); }
+
+    /* ── Carousel viewport ── */
+    .gallery-carousel {
+      position: relative;
+      margin-top: 48px;
+    }
+
+    /* Section header elements — slide in on scroll */
+    #gallery .section-eyebrow,
+    #gallery .section-h2,
+    #gallery .section-p {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    #gallery.gallery-visible .section-eyebrow { opacity: 1; transform: translateY(0); transition-delay: 0s; }
+    #gallery.gallery-visible .section-h2      { opacity: 1; transform: translateY(0); transition-delay: .12s; }
+    #gallery.gallery-visible .section-p       { opacity: 1; transform: translateY(0); transition-delay: .22s; }
+
+    /* ── Draggable track ── */
+    .gallery-track {
+      display: flex;
+      gap: 16px;
+      cursor: grab;
+      user-select: none;
+      padding: 0 48px 24px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .gallery-track::-webkit-scrollbar { display: none; }
+    .gallery-track.is-dragging { cursor: grabbing; }
+
+    /* ── Individual poster card — hidden until scrolled into view ── */
+    .gallery-card {
+      flex: 0 0 300px;
+      height: 440px;
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+      background: linear-gradient(160deg, #1a3a38 0%, #003d38 100%);
+      flex-shrink: 0;
+      /* hidden start state */
+      opacity: 0;
+      transform: translateY(50px);
+      transition: opacity .55s ease, transform .55s cubic-bezier(.25,.46,.45,.94),
+                  box-shadow .3s ease;
+    }
+    .gallery-card.card-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .gallery-card.card-visible:hover {
+      transform: translateY(-8px) scale(1.03);
+      box-shadow: 0 20px 48px rgba(0,0,0,.7);
+      z-index: 2;
+    }
+
+    /* Colour tints per discipline */
+    .gallery-card.gc-graphic   { background: linear-gradient(160deg,#001a18,#004d45); }
+    .gallery-card.gc-animation { background: linear-gradient(160deg,#0a0a2e,#1a1a6e); }
+    .gallery-card.gc-photo     { background: linear-gradient(160deg,#1a0d00,#4d2800); }
+    .gallery-card.gc-interior  { background: linear-gradient(160deg,#1a1000,#4d3800); }
+    .gallery-card.gc-arch      { background: linear-gradient(160deg,#001020,#003060); }
+    .gallery-card.gc-cinema    { background: linear-gradient(160deg,#1a0010,#4d0030); }
+    .gallery-card.gc-motion    { background: linear-gradient(160deg,#0d1a00,#2e4d00); }
+    .gallery-card.gc-branding  { background: linear-gradient(160deg,#1a0d1a,#4d006e); }
+
+    /* Icon centred in the card */
+    .gallery-card-icon {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .gallery-card-icon svg {
+      width: 64px;
+      height: 64px;
+      opacity: .25;
+      fill: #fff;
+    }
+
+    /* Label bar at bottom */
+    .gallery-label {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: linear-gradient(transparent, rgba(0,0,0,.85));
+      padding: 32px 14px 14px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px; font-weight: 800; letter-spacing: 1.5px;
+      text-transform: uppercase; color: rgba(255,255,255,.9);
+    }
+
+    /* Discipline tag top-left */
+    .gallery-card-tag {
+      position: absolute;
+      top: 12px; left: 12px;
+      font-family: 'Barlow', sans-serif;
+      font-size: 9px; font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.55);
+      border: 1px solid rgba(255,255,255,.2);
+      padding: 3px 8px; border-radius: 3px;
+    }
+
+    /* ── Prev / Next arrows ── */
+    .gallery-arrow {
+      position: absolute;
+      top: 50%; transform: translateY(-50%);
+      width: 44px; height: 44px; border-radius: 50%;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.18);
+      color: #fff; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background .2s, transform .15s;
+      z-index: 5;
+    }
+    .gallery-arrow:hover {
+      background: var(--teal);
+      border-color: var(--teal);
+      transform: translateY(-50%) scale(1.1);
+    }
+    .gallery-arrow svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .gallery-arrow-prev { right: 60px; top: -52px; transform: none; }
+    .gallery-arrow-next { right: 8px;  top: -52px; transform: none; }
+    .gallery-arrow-prev:hover { transform: scale(1.1); }
+    .gallery-arrow-next:hover { transform: scale(1.1); }
+
+    @media (max-width: 900px) {
+      .gallery-card { flex: 0 0 240px; height: 350px; }
+      .gallery-track { padding: 0 24px 16px; gap: 12px; }
+      #gallery .section-wrap { padding: 0 24px; }
+    }
+    @media (max-width: 600px) {
+      .gallery-card { flex: 0 0 200px; height: 290px; }
+      .gallery-track { padding: 0 16px 12px; gap: 10px; }
+      #gallery .section-wrap { padding: 0 16px; }
+      #gallery { padding: 60px 0 52px; }
+    }
+
+    /* =========================================================
+       ALUMNI — Horizontal Scroll-Snap Carousel
+    ========================================================= */
+    #alumni {
+      background: #0d0d0d;
+      color: #fff;
+      padding: 80px 0 0;
+      overflow: hidden;
+    }
+    #alumni .section-wrap { padding: 0 48px; }
+    #alumni .section-eyebrow { color: var(--teal); }
+    #alumni .section-h2 { color: #fff; }
+    #alumni .section-p { color: rgba(255,255,255,.55); margin-bottom: 0; }
+
+    /* ── Scroll-snap viewport ── */
+    .alumni-carousel {
+      position: relative;
+      margin-top: 48px;
+    }
+
+    /* ── Snap track ── */
+    .alumni-track {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      gap: 0;
+      cursor: grab;
+      user-select: none;
+    }
+    .alumni-track::-webkit-scrollbar { display: none; }
+    .alumni-track.is-dragging { cursor: grabbing; scroll-behavior: auto; }
+
+    /* ── Individual card — full height, snaps in place ── */
+    .alumni-card {
+      flex: 0 0 28vw;
+      min-width: 280px;
+      height: 72vh;
+      min-height: 480px;
+      scroll-snap-align: start;
+      position: relative;
+      overflow: hidden;
+      cursor: default;
+      /* slide-in start */
+      opacity: 0;
+      transform: translateY(48px);
+      transition: opacity .6s ease, transform .6s cubic-bezier(.25,.46,.45,.94);
+    }
+    .alumni-card.card-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Background image / colour tint */
+    .alumni-card-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      transition: transform .6s ease;
+    }
+    .alumni-card:hover .alumni-card-bg { transform: scale(1.04); }
+
+    /* Colour tints (replaced by real images later) */
+    .alumni-card:nth-child(1) .alumni-card-bg { background: linear-gradient(160deg,#1a0800,#5c2800); }
+    .alumni-card:nth-child(2) .alumni-card-bg { background: linear-gradient(160deg,#001a18,#005c50); }
+    .alumni-card:nth-child(3) .alumni-card-bg { background: linear-gradient(160deg,#0a0a2e,#2a2a8e); }
+    .alumni-card:nth-child(4) .alumni-card-bg { background: linear-gradient(160deg,#1a0010,#5c0040); }
+    .alumni-card:nth-child(5) .alumni-card-bg { background: linear-gradient(160deg,#0a1a00,#2a5c00); }
+    .alumni-card:nth-child(6) .alumni-card-bg { background: linear-gradient(160deg,#0a0800,#3c3000); }
+
+    /* Dark gradient overlay — text sits on bottom */
+    .alumni-card-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(0,0,0,.08) 0%,
+        rgba(0,0,0,.35) 50%,
+        rgba(0,0,0,.82) 100%
+      );
+      z-index: 1;
+    }
+
+    /* Content — bottom-left like the reference */
+    .alumni-card-content {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      z-index: 2;
+      padding: 32px 28px 36px;
+    }
+    .alumni-card-label {
+      font-family: 'Barlow', sans-serif;
+      font-size: 11px; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.6);
+      margin-bottom: 10px;
+    }
+    .alumni-card-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(22px, 2.8vw, 34px);
+      font-weight: 900; line-height: 1;
+      text-transform: uppercase; color: #fff;
+      letter-spacing: -.5px; margin-bottom: 8px;
+    }
+    .alumni-card-role {
+      font-family: 'Barlow', sans-serif;
+      font-size: 13px; color: rgba(255,255,255,.65);
+      line-height: 1.5;
+    }
+    .alumni-card-co {
+      display: inline-block;
+      margin-top: 12px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 11px; font-weight: 800; letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--teal);
+      border-bottom: 1.5px solid var(--teal);
+      padding-bottom: 1px;
+    }
+
+    /* ── Arrow buttons — centred below, side by side like reference ── */
+    .alumni-arrows {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 32px 0 48px;
+    }
+    .alumni-arrow {
+      width: 48px; height: 48px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      border: none; cursor: pointer;
+      transition: transform .2s, background .2s;
+    }
+    .alumni-arrow-prev {
+      background: var(--orange);
+      color: #fff;
+    }
+    .alumni-arrow-next {
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.2);
+      color: #fff;
+    }
+    .alumni-arrow:hover { transform: scale(1.12); }
+    .alumni-arrow-prev:hover { background: var(--orange-dk); }
+    .alumni-arrow-next:hover { background: rgba(255,255,255,.22); }
+    .alumni-arrow svg {
+      width: 20px; height: 20px; fill: none;
+      stroke: currentColor; stroke-width: 2.5;
+      stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    @media (max-width: 900px) {
+      .alumni-card { flex: 0 0 60vw; min-width: 240px; height: 60vh; min-height: 380px; }
+    }
+    @media (max-width: 600px) {
+      #alumni { padding: 60px 0 0; }
+      #alumni .section-wrap { padding: 0 20px; }
+      .alumni-card { flex: 0 0 82vw; min-width: 200px; height: 56vh; min-height: 320px; }
+      .alumni-card-name { font-size: clamp(18px, 5vw, 26px); }
+      .alumni-arrows { padding: 24px 0 36px; }
+    }
+
+    /* =========================================================
+       EVENTS
+    ========================================================= */
+    #events {
+      background: #0d0d0d; color: #fff;
+      padding: 90px 0;
+    }
+    .events-list { display: flex; flex-direction: column; gap: 2px; }
+    .event-row {
+      display: flex; align-items: center; gap: 24px;
+      padding: 22px 24px; border: 1px solid rgba(255,255,255,.08);
+      border-radius: 8px;
+      transition: background .2s, border-color .2s;
+      cursor: default;
+    }
+    .event-row:hover { background: rgba(0,168,158,.07); border-color: var(--teal); }
+    .event-date-block {
+      flex-shrink: 0; width: 56px; text-align: center;
+      border-right: 2px solid var(--teal); padding-right: 20px;
+    }
+    .event-day {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 32px; font-weight: 900; line-height: 1; color: var(--teal);
+    }
+    .event-mon {
+      font-family: 'Barlow', sans-serif;
+      font-size: 10px; font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase; color: rgba(255,255,255,.5);
+    }
+    .event-info { flex: 1; }
+    .event-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 18px; font-weight: 800; letter-spacing: .3px;
+      text-transform: uppercase; margin-bottom: 4px;
+    }
+    .event-meta {
+      font-family: 'Barlow', sans-serif;
+      font-size: 12px; color: rgba(255,255,255,.5);
+    }
+    .event-badge {
+      flex-shrink: 0;
+      font-family: 'Barlow', sans-serif;
+      font-size: 10px; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; color: var(--orange);
+      border: 1.5px solid var(--orange); padding: 4px 12px; border-radius: 20px;
+    }
+
+    /* =========================================================
+       CTA BANNER
+    ========================================================= */
+    #cta-banner {
+      background: var(--teal);
+      padding: 80px 48px; text-align: center; color: #fff;
+    }
+    .cta-h2 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(26px, 4vw, 48px); font-weight: 900;
+      letter-spacing: .3px; text-transform: uppercase; margin-bottom: 12px;
+    }
+    .cta-h2::after {
+      content: ''; display: block; width: 64px; height: 3px;
+      background: var(--orange); border-radius: 2px; margin: 14px auto 0;
+    }
+    .cta-p {
+      font-family: 'Barlow', sans-serif;
+      font-size: 16px; opacity: .88; max-width: 480px;
+      margin: 0 auto 36px; line-height: 1.6;
+    }
+    .cta-row { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
+
+    /* CTA buttons — color-swap on white bg */
+    .btn-cta-white {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #fff; color: var(--teal); border: 2px solid #fff;
+      padding: 13px 32px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase;
+      cursor: pointer; text-decoration: none;
+      transition: background .25s, color .25s;
+    }
+    .btn-cta-white:hover { background: transparent; color: #fff; }
+    .btn-cta-outline {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: transparent; color: #fff; border: 2px solid rgba(255,255,255,.65);
+      padding: 13px 28px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase;
+      cursor: pointer; text-decoration: none;
+      transition: background .25s, color .25s, border-color .25s;
+    }
+    .btn-cta-outline:hover { background: #fff; color: var(--teal); border-color: #fff; }
+
+    /* =========================================================
+       FOOTER
+    ========================================================= */
+    footer {
+      background: #080808; color: rgba(255,255,255,.65);
+      border-top: 4px solid var(--orange);
+      padding: 56px 48px 28px;
+    }
+    .footer-inner { max-width: 1200px; margin: 0 auto; }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.8fr repeat(3, 1fr);
+      gap: 40px; margin-bottom: 40px;
+    }
+    .footer-logo { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .footer-logo img { height: 38px; width: auto; }
+    .footer-logo-text .logo-name { font-size: 18px; }
+    .footer-logo-text .logo-sub  { color: rgba(255,255,255,.4); }
+    .footer-tagline {
+      font-family: 'Barlow', sans-serif;
+      font-size: 13px; line-height: 1.65;
+      color: rgba(255,255,255,.45); max-width: 220px; margin-top: 6px;
+    }
+    .footer-col h4 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12px; font-weight: 800; letter-spacing: 2px;
+      text-transform: uppercase; color: rgba(255,255,255,.35);
+      margin-bottom: 16px;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul li a {
+      font-family: 'Barlow', sans-serif;
+      font-size: 13px; color: rgba(255,255,255,.55);
+      transition: color .15s;
+    }
+    .footer-col ul li a:hover { color: var(--teal); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.07);
+      padding-top: 20px;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 10px;
+      font-family: 'Barlow', sans-serif;
+      font-size: 11px; color: rgba(255,255,255,.3);
+      letter-spacing: .5px;
+    }
+    /* Social icons */
+    .footer-social {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .footer-social a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.1);
+      color: var(--teal);
+      transition: background .2s, transform .2s, border-color .2s;
+    }
+    .footer-social a:hover {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #fff;
+      transform: translateY(-3px);
+    }
+    .footer-social a svg {
+      width: 17px;
+      height: 17px;
+      fill: currentColor;
+    }
+
+    /* Section responsive */
+    /* ── Layout responsive — handled in unified block ── */
+    /* =========================================================
+       RESPONSIVE — comprehensive screen-size tuning
+    ========================================================= */
+
+    /* ── 1200px — wide laptop ── */
+    @media (max-width: 1200px) {
+      .section-wrap { padding: 0 40px; }
+      .footer-grid { grid-template-columns: 1.6fr repeat(3,1fr); gap: 32px; }
+      footer { padding: 56px 40px 28px; }
+    }
+
+    /* ── 1024px — small laptop / large tablet landscape ── */
+    @media (max-width: 1024px) {
+      .section-wrap { padding: 0 28px; }
+      #courses { padding-left: 0; padding-right: 0; }
+      #gallery  { padding: 72px 0; }
+      #alumni   { padding: 72px 0 0; }
+      #events   { padding: 72px 0; }
+      #cta-banner { padding: 64px 28px; }
+      footer    { padding: 52px 28px 24px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+      .gallery-track { padding: 0 28px 20px; }
+      #gallery .section-wrap { padding: 0 28px; }
+      #alumni .section-wrap { padding: 0 28px; }
+      .alumni-card { flex: 0 0 44vw; min-width: 260px; height: 65vh; min-height: 440px; }
+      #accreditation  { padding: 80px 0 68px; }
+      #hybrid-learning { padding: 80px 0 68px; }
+    }
+
+    /* ── 900px — tablet landscape ── */
+    @media (max-width: 900px) {
+      .section-wrap { padding: 0 22px; }
+      .nav-link { padding: 0 10px; font-size: 12px; }
+      .hero-content { padding: calc(var(--ann-h) + var(--nav-h) + 24px) 24px 48px; }
+      .prog-stats-strip { padding: 28px 22px; }
+      .prog-stat-item { padding: 0 24px; }
+      .prog-headline { padding: 56px 22px 40px; }
+      .prog-headline .section-h2 { font-size: clamp(28px, 5vw, 42px); }
+      .prog-panel { width: 78vw; height: 52vh; }
+      .prog-panel-content { flex-direction: column; align-items: flex-start; padding: 22px 26px 28px; gap: 12px; }
+      .prog-panel-right { flex: 0 0 auto; max-width: 100%; }
+      .prog-title { font-size: clamp(30px, 7vw, 50px); }
+      .prog-scroll-hint { display: none; }
+      #accreditation { padding: 68px 0 56px; }
+      .accred-card { width: 220px; padding: 28px 20px 24px; }
+      #hybrid-learning { padding: 68px 0 56px; }
+      .hybrid-steps { flex-direction: column; gap: 36px; align-items: center; }
+      .hybrid-step:not(:last-child)::after { display: none; }
+      .hybrid-step-desc { max-width: 340px; }
+      .gallery-card { flex: 0 0 240px; height: 350px; }
+      .gallery-track { padding: 0 22px 18px; gap: 12px; }
+      #gallery .section-wrap { padding: 0 22px; }
+      #gallery { padding: 64px 0; }
+      #alumni { padding: 64px 0 0; }
+      #alumni .section-wrap { padding: 0 22px; }
+      .alumni-card { flex: 0 0 56vw; min-width: 240px; height: 58vh; min-height: 380px; }
+      #events { padding: 64px 0; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px; }
+      footer { padding: 44px 22px 22px; }
+      .footer-tagline { max-width: 100%; }
+      #cta-banner { padding: 56px 22px; }
+      .cta-p { font-size: 15px; }
+    }
+
+    /* ── 768px — tablet portrait ── */
+    @media (max-width: 768px) {
+      #af-chat-widget { width: 320px; right: 16px; bottom: 90px; }
+      #af-chat-btn    { bottom: 22px; right: 16px; }
+      .hero-h1 { font-size: clamp(20px, 5vw, 30px); }
+      #gallery  { padding: 56px 0; }
+      #alumni   { padding: 56px 0 0; }
+      #events   { padding: 56px 0; }
+      #cta-banner { padding: 52px 20px; }
+      #accreditation { padding: 60px 0 48px; }
+      #accreditation .accred-sub { font-size: 14px; margin-bottom: 36px; }
+      #hybrid-learning { padding: 60px 0 48px; }
+      .event-row { flex-direction: column; align-items: flex-start; gap: 10px; padding: 16px 14px; }
+      .event-date-block { display: flex; align-items: baseline; gap: 8px; width: auto; border-right: none; border-bottom: 2px solid var(--teal); padding: 0 0 8px; }
+      .event-day { font-size: 24px; }
+      .event-badge { display: inline-block; padding: 3px 8px; font-size: 9px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
+      .footer-col h4 { font-size: 11px; margin-bottom: 12px; }
+      .footer-col ul li a { font-size: 12px; }
+      .footer-social a { width: 34px; height: 34px; }
+      .footer-social a svg { width: 15px; height: 15px; }
+    }
+
+    /* ── 640px — large phone ── */
+    @media (max-width: 640px) {
+      .section-wrap { padding: 0 18px; }
+      .gallery-card { flex: 0 0 200px; height: 290px; }
+      .gallery-track { padding: 0 18px 14px; gap: 10px; }
+      #gallery .section-wrap { padding: 0 18px; }
+      .gallery-arrow-prev { right: 56px; }
+      .gallery-arrow-next { right: 6px; }
+      .alumni-card { flex: 0 0 72vw; min-width: 200px; height: 52vh; min-height: 300px; }
+      #alumni .section-wrap { padding: 0 18px; }
+      .alumni-arrows { padding: 24px 0 36px; gap: 10px; }
+      .alumni-arrow { width: 42px; height: 42px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 24px; }
+      .footer-bottom { flex-direction: column; align-items: center; text-align: center; gap: 8px; }
+      .footer-social { justify-content: center; }
+      .prog-stat-item { padding: 0 16px; }
+      .prog-stat-item + .prog-stat-item::before { display: none; }
+    }
+
+    /* ── 600px — small phone ── */
+    @media (max-width: 600px) {
+      :root { --ann-h: 36px; }
+      #af-chat-btn { bottom: 16px; right: 14px; width: 46px; height: 46px; }
+      #af-chat-btn img { width: 28px; height: 28px; }
+      #ann-bar { font-size: 10.5px; }
+      .ann-inner { padding: 0 42px 0 10px; gap: 6px; flex-wrap: nowrap; }
+      .ann-inner > span:not(.ann-badge) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 130px; }
+      .ann-badge { font-size: 9px; padding: 2px 7px; }
+      .ann-cta   { font-size: 9px; padding: 3px 9px; }
+      .nav-inner { padding: 0 12px; gap: 8px; }
+      .logo-name { font-size: 16px; }
+      .logo-sub  { display: none; }
+      .nav-logo img.logo-mark { height: 30px; }
+      .btn-apply { display: none; }
+      .hero-content { padding: calc(var(--ann-h) + var(--nav-h) + 14px) 18px 36px; text-align: center; }
+      .hero-h1 { font-size: clamp(17px, 5.2vw, 24px); line-height: 1.25; text-align: center; }
+      .hero-h1::before { margin: 0 auto 10px; }
+      .hero-stats { gap: 18px; margin-top: 20px; }
+      #gallery  { padding: 48px 0; }
+      #alumni   { padding: 48px 0 0; }
+      #events   { padding: 48px 0; }
+      #cta-banner { padding: 40px 14px; }
+      .cta-h2 { font-size: clamp(22px, 6vw, 32px); }
+      .cta-p  { font-size: 14px; margin-bottom: 28px; }
+      .btn-cta-white, .btn-cta-outline { padding: 11px 22px; font-size: 12px; }
+      .prog-panel { width: 86vw; height: 48vh; border-radius: 8px; }
+      .prog-panel-content { padding: 16px 16px 22px; gap: 8px; }
+      .prog-panel-right { display: none; }
+      .prog-title { font-size: clamp(26px, 9vw, 40px); }
+      .prog-cat   { font-size: 10px; letter-spacing: 1.5px; }
+      .prog-dots  { display: none; }
+      .prog-stats-strip { padding: 20px 14px; }
+      .prog-stat-item { padding: 0 12px; }
+      .prog-stat-num  { font-size: 22px; }
+      .prog-stat-label { font-size: 8px; letter-spacing: 1.5px; }
+      .prog-headline  { padding: 36px 18px 24px; }
+      .prog-headline .section-h2 { font-size: clamp(24px, 7vw, 34px); }
+      .prog-anchor-list li a { padding: 10px 10px; font-size: 10px; }
+      #accreditation { padding: 52px 0 40px; }
+      .accred-card { width: 100%; max-width: 260px; padding: 22px 16px 18px; }
+      .accred-logo-wrap { width: 80px; height: 80px; }
+      .accred-logo-wrap img { width: 60px; height: 60px; }
+      #hybrid-learning { padding: 52px 0 40px; }
+      #hybrid-learning h2 { font-size: clamp(22px, 7vw, 32px); }
+      .hybrid-sub { font-size: 13px; margin-bottom: 40px; }
+      .hybrid-icon-wrap { width: 52px; height: 52px; }
+      .hybrid-icon-wrap svg { width: 22px; height: 22px; }
+      .hybrid-step-title { font-size: 14px; }
+      .hybrid-step-desc { font-size: 12.5px; }
+      .gallery-card { flex: 0 0 180px; height: 265px; }
+      .gallery-track { padding: 0 14px 12px; gap: 10px; }
+      #gallery .section-wrap { padding: 0 14px; }
+      .gallery-card-icon svg { width: 44px; height: 44px; }
+      .gallery-label { font-size: 11px; padding: 24px 10px 10px; }
+      .gallery-card-tag { font-size: 8px; }
+      .alumni-card { flex: 0 0 82vw; min-width: 190px; height: 50vh; min-height: 280px; }
+      #alumni .section-wrap { padding: 0 14px; }
+      .alumni-card-name { font-size: clamp(16px, 5vw, 22px); }
+      .alumni-card-label { font-size: 10px; margin-bottom: 6px; }
+      .alumni-card-role  { font-size: 12px; }
+      .alumni-card-co    { font-size: 10px; margin-top: 8px; }
+      .alumni-card-content { padding: 24px 18px 28px; }
+      .event-title { font-size: 14px; }
+      .event-meta  { font-size: 11px; }
+      footer { padding: 36px 14px 18px; }
+      .footer-grid { gap: 22px; }
+      .footer-logo img { height: 32px; }
+      .footer-logo-text .logo-name { font-size: 16px; }
+      .footer-tagline { font-size: 12px; }
+    }
+
+    /* ── 480px — very small phone ── */
+    @media (max-width: 480px) {
+      #af-chat-widget { width: calc(100vw - 20px); max-height: 72vh; bottom: 80px; right: 10px; left: 10px; }
+      #af-chat-btn    { bottom: 18px; right: 14px; width: 48px; height: 48px; }
+      .section-wrap { padding: 0 14px; }
+      #accreditation  { padding: 44px 0 32px; }
+      #hybrid-learning { padding: 44px 0 32px; }
+      #cta-banner { padding: 36px 12px; }
+      .gallery-card { flex: 0 0 160px; height: 240px; }
+      .gallery-track { padding: 0 12px 10px; gap: 8px; }
+      .alumni-card { flex: 0 0 88vw; height: 48vh; min-height: 260px; }
+      .prog-panel { width: 90vw; height: 46vh; }
+      .prog-title { font-size: clamp(22px, 9vw, 36px); }
+      .footer-social a { width: 32px; height: 32px; }
+      .footer-social { gap: 7px; }
+      .footer-col h4 { font-size: 10px; }
+      .footer-col ul li a { font-size: 11px; }
+    }
+
+    /* ── 380px — smallest phones ── */
+    @media (max-width: 380px) {
+      .hero-h1 { font-size: 15px; }
+      .ann-inner > span:not(.ann-badge) { display: none; }
+      .prog-panel { width: 92vw; height: 44vh; }
+      .prog-title { font-size: 22px; }
+      .prog-cat   { font-size: 9px; letter-spacing: 1px; }
+      .prog-stat-item { padding: 0 10px; }
+      .prog-stat-num  { font-size: 18px; }
+      .gallery-card { flex: 0 0 148px; height: 220px; }
+      .alumni-card { flex: 0 0 92vw; }
+      .alumni-card-name { font-size: 18px; }
+      .btn-cta-white, .btn-cta-outline { padding: 10px 18px; font-size: 11px; }
+    }
+
+    /* =========================================================
+       TVET ACCREDITATION SECTION
+    ========================================================= */
+    #accreditation {
+      background: #e8e6e1;
+      padding: 100px 0 90px;
+      text-align: center;
+    }
+    #accreditation .section-eyebrow {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 18px;
+    }
+    #accreditation .section-eyebrow::before,
+    #accreditation .section-eyebrow::after {
+      content: '— ';
+    }
+    #accreditation .section-eyebrow::after {
+      content: ' —';
+    }
+    #accreditation h2 {
+      font-family: 'Inter', 'Barlow Condensed', sans-serif;
+      font-size: clamp(28px, 4vw, 48px);
+      font-weight: 800;
+      color: #111;
+      letter-spacing: -1px;
+      margin-bottom: 18px;
+    }
+    #accreditation .accred-sub {
+      font-size: clamp(14px, 1.5vw, 17px);
+      color: #555;
+      max-width: 560px;
+      margin: 0 auto 60px;
+      line-height: 1.65;
+    }
+    .accred-cards {
+      display: flex;
+      justify-content: center;
+      gap: 36px;
+      flex-wrap: wrap;
+      margin-bottom: 52px;
+    }
+    .accred-card {
+      background: #d9d6cf;
+      border-radius: 16px;
+      padding: 40px 48px 36px;
+      width: 280px;
+      box-shadow: 0 4px 24px rgba(0,0,0,.07);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+      transition: transform .3s, box-shadow .3s;
+    }
+    .accred-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 36px rgba(0,168,158,.14);
+    }
+    .accred-logo-wrap {
+      width: 100px;
+      height: 100px;
+      border-radius: 18px;
+      background: #f0ede8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-bottom: 20px;
+      border: 1.5px solid #b8b5ae;
+    }
+    .accred-logo-wrap img {
+      width: 80px;
+      height: 80px;
+      object-fit: contain;
+    }
+    /* Placeholder icon when no image — removed, using SVG/img now */
+    .accred-name {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #111;
+      margin-bottom: 18px;
+    }
+    .accred-name .check-icon {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid var(--teal);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .accred-name .check-icon svg {
+      width: 10px;
+      height: 10px;
+      stroke: var(--teal);
+      fill: none;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .accred-tags {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      width: 100%;
+    }
+    .accred-tag {
+      font-size: 12.5px;
+      color: #444;
+      text-align: center;
+      padding: 5px 0;
+      border-bottom: 1px solid #c4c1ba;
+    }
+    .accred-tag:last-child { border-bottom: none; }
+    .accred-cta {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--orange);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-bottom: 2px solid var(--orange);
+      padding-bottom: 2px;
+      transition: gap .2s, opacity .2s;
+    }
+    .accred-cta:hover { gap: 10px; opacity: .8; }
+
+    /* =========================================================
+       FLEXIBLE HYBRID LEARNING SECTION
+    ========================================================= */
+    #hybrid-learning {
+      background: #fff;
+      padding: 100px 0 90px;
+    }
+    #hybrid-learning .section-eyebrow {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 18px;
+    }
+    #hybrid-learning .section-eyebrow::before,
+    #hybrid-learning .section-eyebrow::after {
+      content: '— ';
+    }
+    #hybrid-learning .section-eyebrow::after {
+      content: ' —';
+    }
+    #hybrid-learning h2 {
+      font-family: 'Inter', 'Barlow Condensed', sans-serif;
+      font-size: clamp(28px, 4vw, 48px);
+      font-weight: 800;
+      color: #111;
+      letter-spacing: -1px;
+      margin-bottom: 18px;
+    }
+    #hybrid-learning .hybrid-sub {
+      font-size: clamp(14px, 1.5vw, 17px);
+      color: #555;
+      max-width: 600px;
+      line-height: 1.65;
+      margin-bottom: 72px;
+    }
+    .hybrid-steps {
+      display: flex;
+      align-items: flex-start;
+      gap: 0;
+      position: relative;
+    }
+    .hybrid-step {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+    }
+    /* Connector line between steps */
+    .hybrid-step:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      top: 22px; /* center of the number badge */
+      left: calc(50% + 32px);
+      width: calc(100% - 64px);
+      height: 1px;
+      background: #ddd;
+    }
+    .hybrid-step-top {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .hybrid-num {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 800;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .hybrid-num.n1 { background: var(--teal); }
+    .hybrid-num.n2 { background: var(--orange); }
+    .hybrid-num.n3 { background: #c0392b; }
+    .hybrid-icon-wrap {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: #f0ede8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hybrid-icon-wrap svg {
+      width: 28px;
+      height: 28px;
+      stroke-width: 1.8;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .hybrid-step.s1 .hybrid-icon-wrap svg { stroke: var(--teal); }
+    .hybrid-step.s2 .hybrid-icon-wrap svg { stroke: var(--orange); }
+    .hybrid-step.s3 .hybrid-icon-wrap svg { stroke: #c0392b; }
+    .hybrid-step-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #111;
+      margin-bottom: 10px;
+    }
+    .hybrid-step-desc {
+      font-size: 13.5px;
+      color: #666;
+      line-height: 1.65;
+      max-width: 240px;
+      margin: 0 auto;
+    }
+
+    /* ── Responsive handled in unified block below ── */
+    /* ── Responsive handled in unified block below ── */
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       LOADING SCREEN
+  ============================================================ -->
+  <div id="loader" role="status" aria-label="Loading">
+    <div class="ld-scanlines"></div>
+    <div class="loader-corner lc-tl">[ AFID_01 ]</div>
+    <div class="loader-corner lc-tr">Art &amp; Design &middot; Kampala</div>
+    <div class="loader-corner lc-bl">Please wait...</div>
+    <div class="loader-corner lc-br">
+      <div class="ld-progress-wrap"><div class="ld-progress-bar"></div></div>
+    </div>
+    <div class="loader-cross lx-l"></div>
+    <div class="loader-cross lx-r"></div>
+    <div style="text-align:center;">
+      <div class="loader-draw">
+        <svg viewBox="0 0 500 120" width="220" height="70" xmlns="http://www.w3.org/2000/svg">
+          <!-- ARTFIELD -->
+          <text x="250" y="52" text-anchor="middle"
+            font-family="'Barlow Condensed',sans-serif"
+            font-size="52" font-weight="800" letter-spacing="6"
+            fill="none" stroke="#fff" stroke-width="1.2"
+            class="draw-line1">ARTFIELD</text>
+          <!-- underline for ARTFIELD -->
+          <line x1="62" y1="60" x2="438" y2="60" stroke="#fff" stroke-width="1.5"
+            stroke-dasharray="376" stroke-dashoffset="376"
+            style="animation: draw-text 1s ease forwards 0s;"/>
+          <!-- HOME OF ART -->
+          <text x="250" y="102" text-anchor="middle"
+            font-family="'Barlow Condensed',sans-serif"
+            font-size="52" font-weight="800" letter-spacing="6"
+            fill="none" stroke="#fff" stroke-width="1.2"
+            class="draw-line2">HOME OF ART</text>
+          <!-- underline for HOME OF ART -->
+          <line x1="22" y1="110" x2="478" y2="110" stroke="#fff" stroke-width="1.5"
+            stroke-dasharray="456" stroke-dashoffset="456"
+            style="animation: draw-text 1s ease forwards 0.3s;"/>
+        </svg>
+      </div>
+      <div class="loader-sub">Artfield Institute of Design</div>
+    </div>
+  </div>
+
+  <!-- ANNOUNCEMENT BAR -->
+  <div id="ann-bar" role="banner">
+    <div class="ann-inner">
+      <span class="ann-badge">New Intake</span>
+      <span>January 2027 Intake is now open — Limited spaces available.</span>
+      <a href="#" class="ann-cta">Register</a>
+    </div>
+    <button id="ann-close" aria-label="Dismiss">&times;</button>
+  </div>
+
+  <!-- NAVBAR -->
+  <header id="navbar" class="at-top" aria-label="Main navigation">
+    <nav class="nav-inner" role="navigation">
+
+      <!-- Logo with image -->
+      <a href="artfield-navbar.html" class="nav-logo" aria-label="Artfield Institute of Design — Home">
+        <img class="logo-mark" src="logo2.PNG" alt="Artfield logo" />
+        <div class="nav-logo-text">
+          <span class="logo-name">Artfield</span>
+          <span class="logo-sub">Institute of Design</span>
+        </div>
+      </a>
+
+      <!-- Desktop nav -->
+      <ul class="nav-links" role="menubar">
+
+        <li class="nav-item">
+          <button class="nav-link" aria-haspopup="true" aria-expanded="false" data-dropdown="dd-about">
+            About Us <span class="nav-arrow">&#9662;</span>
+          </button>
+          <ul class="dropdown" id="dd-about">
+            <li><a href="#">Our Story</a></li>
+            <li><a href="#">Leadership &amp; Governance</a></li>
+            <li><a href="#">Our Lecturers</a></li>
+            <li><a href="#">TVET &amp; Accreditation</a></li>
+            <li><a href="#">Industry Partners</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item">
+          <button class="nav-link" aria-haspopup="true" aria-expanded="false" data-dropdown="dd-courses">
+            Courses &amp; Fees <span class="nav-arrow">&#9662;</span>
+          </button>
+          <ul class="dropdown" id="dd-courses">
+            <li><a href="#">Diploma Programmes</a></li>
+            <li><a href="#">Certificate Programmes</a></li>
+            <li><a href="#">Short Courses</a></li>
+            <li><a href="#">Postgraduate &amp; Higher Certs</a></li>
+            <li><a href="#">Fees &amp; Tuition</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item">
+          <button class="nav-link" aria-haspopup="true" aria-expanded="false" data-dropdown="dd-admissions">
+            Admissions <span class="nav-arrow">&#9662;</span>
+          </button>
+          <ul class="dropdown" id="dd-admissions">
+            <li><a href="#">How to Apply</a></li>
+            <li><a href="#">Intake Dates</a></li>
+            <li><a href="#">Entry Requirements</a></li>
+            <li><a href="#">International Students</a></li>
+            <li><a href="#">FAQs</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item">
+          <button class="nav-link" aria-haspopup="true" aria-expanded="false" data-dropdown="dd-work">
+            Student Work <span class="nav-arrow">&#9662;</span>
+          </button>
+          <ul class="dropdown" id="dd-work">
+            <li><a href="#">Gallery</a></li>
+            <li><a href="#">Graduate Showcase</a></li>
+            <li><a href="#">Honors Projects</a></li>
+            <li><a href="#">Studio Exhibitions</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item"><a href="#" class="nav-link">Alumni</a></li>
+        <li class="nav-item"><a href="#" class="nav-link">Events</a></li>
+
+      </ul>
+
+      <!-- CTAs -->
+      <div class="nav-actions">
+        <a href="#" class="btn-apply">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+          Apply
+        </a>
+        <a href="#" class="btn-book">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.26.2 2.47.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/></svg>
+          Book a Call
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+
+    </nav>
+  </header>
+
+  <!-- MOBILE MENU -->
+  <div id="mobile-menu" aria-hidden="true">
+    <ul class="mob-list">
+      <li class="mob-item"><a href="artfield-navbar.html" class="mob-link">🏠 Home</a></li>
+      <li class="mob-item">
+        <button class="mob-link" data-mob="mob-about" aria-expanded="false">About Us <span class="mob-chevron">&#9662;</span></button>
+        <ul class="mob-sub" id="mob-about">
+          <li><a href="#">Our Story</a></li>
+          <li><a href="#">Leadership &amp; Governance</a></li>
+          <li><a href="#">Our Lecturers</a></li>
+          <li><a href="#">TVET &amp; Accreditation</a></li>
+        </ul>
+      </li>
+      <li class="mob-item">
+        <button class="mob-link" data-mob="mob-courses" aria-expanded="false">Courses &amp; Fees <span class="mob-chevron">&#9662;</span></button>
+        <ul class="mob-sub" id="mob-courses">
+          <li><a href="#">Diploma Programmes</a></li>
+          <li><a href="#">Certificate Programmes</a></li>
+          <li><a href="#">Short Courses</a></li>
+          <li><a href="#">Fees &amp; Tuition</a></li>
+        </ul>
+      </li>
+      <li class="mob-item">
+        <button class="mob-link" data-mob="mob-admissions" aria-expanded="false">Admissions <span class="mob-chevron">&#9662;</span></button>
+        <ul class="mob-sub" id="mob-admissions">
+          <li><a href="#">How to Apply</a></li>
+          <li><a href="#">Intake Dates</a></li>
+          <li><a href="#">Entry Requirements</a></li>
+          <li><a href="#">FAQs</a></li>
+        </ul>
+      </li>
+      <li class="mob-item">
+        <button class="mob-link" data-mob="mob-work" aria-expanded="false">Student Work <span class="mob-chevron">&#9662;</span></button>
+        <ul class="mob-sub" id="mob-work">
+          <li><a href="#">Gallery</a></li>
+          <li><a href="#">Graduate Showcase</a></li>
+          <li><a href="#">Honors Projects</a></li>
+        </ul>
+      </li>
+      <li class="mob-item"><a href="#" class="mob-link">Alumni</a></li>
+      <li class="mob-item"><a href="#" class="mob-link">Events</a></li>
+    </ul>
+    <div class="mob-cta-wrap">
+      <a href="#" class="btn-apply-mob">Apply</a>
+      <a href="#" class="btn-book-mob">Book a Call</a>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section id="hero" aria-label="Hero">
+    <div class="hero-bg">
+      <video autoplay muted loop playsinline preload="auto" aria-hidden="true">
+        <source src="Vedio.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="hero-content">
+      <h1 class="hero-h1">
+        Institute of Art and Design:<br>
+        <span class="hl">Golden Craft, Imagination,</span><br>
+        <span class="hl">Visual Storytelling:</span><br>
+        <span class="loc">The Home of Art</span>
+      </h1>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       TVET ACCREDITATION SECTION
+  ============================================================ -->
+  <section id="accreditation" aria-label="Accreditation & Recognition">
+    <div class="section-wrap" style="max-width:960px;margin:0 auto;">
+
+      <div class="section-eyebrow">Accreditation &amp; Recognition</div>
+      <h2>Recognised Qualifications</h2>
+      <p class="accred-sub">Artfield Institute of Design is registered with TVET. Our programmes are nationally accredited — meaning your qualification carries real weight with employers.</p>
+
+      <div class="accred-cards">
+
+        <!-- TVET -->
+        <div class="accred-card">
+          <div class="accred-logo-wrap">
+            <img src="Tvet.PNG" alt="TVET Logo" />
+          </div>
+          <div class="accred-name">
+            <span class="check-icon">
+              <svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg>
+            </span>
+            TVET
+          </div>
+          <div class="accred-tags">
+            <div class="accred-tag">Government Registered</div>
+            <div class="accred-tag">National Accreditation</div>
+            <div class="accred-tag">Recognised Qualification</div>
+          </div>
+        </div>
+
+      </div><!-- /accred-cards -->
+
+      <a href="#" class="accred-cta">Learn more about our accreditations →</a>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       COURSES SECTION
+  ============================================================ -->
+  <!-- ============================================================
+       PROGRAMMES SECTION — Immersive scroll panels
+  ============================================================ -->
+  <section id="courses" aria-label="Programmes">
+
+    <!-- ① Anchor nav bar -->
+    <nav class="prog-anchor-nav" aria-label="Programmes navigation">
+      <ul class="prog-anchor-list">
+        <li><a href="#courses" class="active">Our Programmes</a></li>
+        <li><span class="prog-anchor-sep" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 0l1.75 5.25H14l-4.375 3.5L11.375 14 7 10.5 2.625 14l1.75-5.25L0 5.25h5.25z"/></svg></span></li>
+        <li><a href="#gallery">Student Work</a></li>
+        <li><span class="prog-anchor-sep" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 0l1.75 5.25H14l-4.375 3.5L11.375 14 7 10.5 2.625 14l1.75-5.25L0 5.25h5.25z"/></svg></span></li>
+        <li><a href="#alumni">Alumni</a></li>
+        <li><span class="prog-anchor-sep" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 0l1.75 5.25H14l-4.375 3.5L11.375 14 7 10.5 2.625 14l1.75-5.25L0 5.25h5.25z"/></svg></span></li>
+        <li><a href="#events">Events</a></li>
+        <li><span class="prog-anchor-sep" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 0l1.75 5.25H14l-4.375 3.5L11.375 14 7 10.5 2.625 14l1.75-5.25L0 5.25h5.25z"/></svg></span></li>
+        <li><a href="#">Admissions</a></li>
+        <li><span class="prog-anchor-sep" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 0l1.75 5.25H14l-4.375 3.5L11.375 14 7 10.5 2.625 14l1.75-5.25L0 5.25h5.25z"/></svg></span></li>
+        <li><a href="#">Fees</a></li>
+        <li><span class="prog-anchor-sep" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 0l1.75 5.25H14l-4.375 3.5L11.375 14 7 10.5 2.625 14l1.75-5.25L0 5.25h5.25z"/></svg></span></li>
+        <li><a href="#">FAQ</a></li>
+      </ul>
+    </nav>
+
+    <!-- ② Stats strip -->
+    <div class="prog-stats-strip">
+      <div class="prog-stats-inner">
+
+        <div class="prog-stat-item">
+          <div class="prog-stat-icon">
+            <!-- Graduation cap -->
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/>
+            </svg>
+          </div>
+          <div class="prog-stat-num" style="color:var(--orange)">1,200+</div>
+          <div class="prog-stat-label">Graduates</div>
+        </div>
+
+        <div class="prog-stat-item">
+          <div class="prog-stat-icon">
+            <!-- Institution / columns -->
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2L2 7v2h20V7L12 2zM4 10v8H2v2h20v-2h-2v-8h-2v8h-3v-8h-2v8H9v-8H7v8H5v-8H4z"/>
+            </svg>
+          </div>
+          <div class="prog-stat-num">TVET</div>
+          <div class="prog-stat-label">Accredited</div>
+        </div>
+
+        <div class="prog-stat-item">
+          <div class="prog-stat-icon">
+            <!-- Artist palette -->
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2C6.48 2 2 6.48 2 12c0 5.52 4.48 10 10 10 1.1 0 2-.9 2-2 0-.54-.21-1.03-.54-1.4a.998.998 0 0 1 .74-1.6H16c3.31 0 6-2.69 6-6 0-4.96-4.48-9-10-9zm-5.5 9a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/>
+            </svg>
+          </div>
+          <div class="prog-stat-num" style="color:var(--orange)">12+</div>
+          <div class="prog-stat-label">Disciplines</div>
+        </div>
+
+        <div class="prog-stat-item">
+          <div class="prog-stat-icon">
+            <!-- Calendar -->
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5C3.9 3 3 3.9 3 5v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/>
+            </svg>
+          </div>
+          <div class="prog-stat-num">3</div>
+          <div class="prog-stat-label">Intakes / Year</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ③ Section headline -->
+    <div class="prog-headline">
+      <div class="section-eyebrow">What We Offer</div>
+      <h2 class="section-h2">Our Programmes</h2>
+    </div>
+
+    <!-- Programme cards — sticky parallax scroll sequence -->
+    <div class="prog-track" id="prog-track">
+      <div class="prog-sticky-well" id="prog-sticky-well">
+
+        <!-- Progress dots -->
+        <div class="prog-dots" id="prog-dots">
+          <div class="prog-dot active" data-index="0"></div>
+          <div class="prog-dot" data-index="1"></div>
+          <div class="prog-dot" data-index="2"></div>
+          <div class="prog-dot" data-index="3"></div>
+          <div class="prog-dot" data-index="4"></div>
+          <div class="prog-dot" data-index="5"></div>
+        </div>
+
+        <!-- Scroll hint -->
+        <div class="prog-scroll-hint" id="prog-scroll-hint">
+          <span>Scroll</span>
+          <svg viewBox="0 0 24 24"><polyline points="6,9 12,15 18,9"/></svg>
+        </div>
+
+      <!-- 1 · Graphic Design — dominant colour: deep teal/green -->
+      <div class="prog-panel is-active" style="
+        --panel-colour: #00695c;
+        --panel-accent: #4dd0c4;
+        --panel-img: url('./GraphicDesgin_DemoPic.png');
+        background: #00251e;">
+        <div class="prog-panel-bg"></div>
+        <div class="prog-panel-overlay"></div>
+        <div class="prog-panel-content">
+          <div class="prog-panel-left">
+            <div class="prog-cat">Diploma &nbsp;|&nbsp; 2 Years</div>
+            <div class="prog-title">Graphic<br><span class="prog-title-line2">Design</span></div>
+          </div>
+          <div class="prog-panel-right">
+            <p class="prog-desc">Plan and produce compelling visual content using industry-standard tools — Adobe Photoshop, Illustrator, and InDesign. Graduates go on to build brand identities, design publications, and lead creative teams across every industry.</p>
+            <a href="#" class="prog-cta">Discover the Programme <svg viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2 · 3D Animation — dominant colour: deep blue-purple -->
+      <div class="prog-panel" style="
+        --panel-colour: #1a1a6e;
+        --panel-accent: #7b7cff;
+        --panel-img: url('./3Danimation_DemoPic.png');
+        background: #0a0a2e;">
+        <div class="prog-panel-bg"></div>
+        <div class="prog-panel-overlay"></div>
+        <div class="prog-panel-content">
+          <div class="prog-panel-left">
+            <div class="prog-cat">Diploma &nbsp;|&nbsp; 2 Years</div>
+            <div class="prog-title">3D<br><span class="prog-title-line2">Animation</span></div>
+          </div>
+          <div class="prog-panel-right">
+            <p class="prog-desc">From basic modelling to advanced character rigging, texture mapping and digital storytelling. Students master the full pipeline — building environments, animating characters, and producing work ready for entertainment, gaming, and advertising.</p>
+            <a href="#" class="prog-cta">Discover the Programme <svg viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 · Interior Design — dominant colour: warm amber/gold -->
+      <div class="prog-panel" style="
+        --panel-colour: #7c4a00;
+        --panel-accent: #f9a825;
+        --panel-img: url('./InteriorDesign_DemoPic.png');
+        background: #2e1800;">
+        <div class="prog-panel-bg"></div>
+        <div class="prog-panel-overlay"></div>
+        <div class="prog-panel-content">
+          <div class="prog-panel-left">
+            <div class="prog-cat">Diploma &nbsp;|&nbsp; 2 Years</div>
+            <div class="prog-title">Interior<br><span class="prog-title-line2">Design</span></div>
+          </div>
+          <div class="prog-panel-right">
+            <p class="prog-desc">Spatial design, materials, colours, and lighting come together in a programme built for real-world practice. Graduates open their own studios or join leading design firms — shaping homes, offices, hotels, and public spaces across East Africa.</p>
+            <a href="#" class="prog-cta">Discover the Programme <svg viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 · Visual Communication — dominant colour: magenta/crimson -->
+      <div class="prog-panel" style="
+        --panel-colour: #880e4f;
+        --panel-accent: #f48fb1;
+        --panel-img: url('./visualCmmunication_demopic.png');
+        background: #2d0019;">
+        <div class="prog-panel-bg"></div>
+        <div class="prog-panel-overlay"></div>
+        <div class="prog-panel-content">
+          <div class="prog-panel-left">
+            <div class="prog-cat">Diploma &nbsp;|&nbsp; 2 Years</div>
+            <div class="prog-title">Visual<br><span class="prog-title-line2">Communication</span></div>
+          </div>
+          <div class="prog-panel-right">
+            <p class="prog-desc">Communication principles, graphics, animation, illustration, typography, interactive web design, advertising, and short film production. Graduates work as visual designers, art directors, and brand communicators at agencies and in-house studios.</p>
+            <a href="#" class="prog-cta">Discover the Programme <svg viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 · Architectural Visualisation — dominant colour: slate blue -->
+      <div class="prog-panel" style="
+        --panel-colour: #1565c0;
+        --panel-accent: #82b1ff;
+        --panel-img: url('./architecture_demoPic.png');
+        background: #071a3e;">
+        <div class="prog-panel-bg"></div>
+        <div class="prog-panel-overlay"></div>
+        <div class="prog-panel-content">
+          <div class="prog-panel-left">
+            <div class="prog-cat">National Diploma &nbsp;|&nbsp; 2 Years</div>
+            <div class="prog-title">Architectural<br><span class="prog-title-line2">Visualisation</span></div>
+          </div>
+          <div class="prog-panel-right">
+            <p class="prog-desc">Emerging technologies, data analytics, and architectural design fundamentals merge in this programme. Students create photorealistic 3D renderings and virtual walkthroughs using AutoCAD, Revit, ArchiCAD, and BIM workflows.</p>
+            <a href="#" class="prog-cta">Discover the Programme <svg viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 · Short Courses — dominant colour: deep orange -->
+      <div class="prog-panel" style="
+        --panel-colour: #bf360c;
+        --panel-accent: #ff8a65;
+        --panel-img: url('./shortcourses_demopic.png');
+        background: #3e1000;">
+        <div class="prog-panel-bg"></div>
+        <div class="prog-panel-overlay"></div>
+        <div class="prog-panel-content">
+          <div class="prog-panel-left">
+            <div class="prog-cat">Short Courses &nbsp;|&nbsp; 4 Months</div>
+            <div class="prog-title">Short<br><span class="prog-title-line2">Courses</span></div>
+          </div>
+          <div class="prog-panel-right">
+            <p class="prog-desc">16+ focused courses for professionals and creatives ready to level up fast. Motion Graphics, Adobe Photoshop, Photography, Cinematography, Digital Marketing, Typography, Events Management, SketchUp, AutoCAD, and more.</p>
+            <a href="#" class="prog-cta">View All Short Courses <svg viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg></a>
+          </div>
+        </div>
+      </div>
+
+      </div><!-- /prog-sticky-well -->
+    </div><!-- /prog-track -->
+
+  </section>
+
+  <!-- ============================================================
+       FLEXIBLE HYBRID LEARNING
+  ============================================================ -->
+  <section id="hybrid-learning" aria-label="How You'll Learn">
+    <div class="section-wrap" style="max-width:1060px;margin:0 auto;">
+
+      <div class="section-eyebrow">How You'll Learn</div>
+      <h2>Flexible Hybrid Learning</h2>
+      <p class="hybrid-sub">Our hybrid model blends the convenience of online learning with the depth of in-person studio time — so you build real skills without putting your life on hold.</p>
+
+      <div class="hybrid-steps">
+
+        <!-- Step 1 -->
+        <div class="hybrid-step s1">
+          <div class="hybrid-step-top">
+            <div class="hybrid-num n1">1</div>
+            <div class="hybrid-icon-wrap">
+              <!-- Laptop / monitor icon -->
+              <svg viewBox="0 0 24 24">
+                <rect x="2" y="4" width="20" height="13" rx="2"/>
+                <path d="M8 20h8M12 17v3"/>
+              </svg>
+            </div>
+          </div>
+          <div class="hybrid-step-title">Online Sessions</div>
+          <p class="hybrid-step-desc">Live lectures and tutorials streamed to your device. Every session is recorded so you can replay at your own pace.</p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="hybrid-step s2">
+          <div class="hybrid-step-top">
+            <div class="hybrid-num n2">2</div>
+            <div class="hybrid-icon-wrap">
+              <!-- Building / campus icon -->
+              <svg viewBox="0 0 24 24">
+                <path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/>
+                <path d="M12 7v2"/>
+              </svg>
+            </div>
+          </div>
+          <div class="hybrid-step-title">On-Campus Practicals</div>
+          <p class="hybrid-step-desc">Hands-on studio sessions at our Nairobi campus with industry-standard equipment, supervised by expert faculty.</p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="hybrid-step s3">
+          <div class="hybrid-step-top">
+            <div class="hybrid-num n3">3</div>
+            <div class="hybrid-icon-wrap">
+              <!-- Person / mentorship icon -->
+              <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="8" r="4"/>
+                <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+                <path d="M17 11l2 2 3-3" stroke-width="2"/>
+              </svg>
+            </div>
+          </div>
+          <div class="hybrid-step-title">Industry Mentorship</div>
+          <p class="hybrid-step-desc">One-on-one guidance from practising professionals who work at Uganda's leading creative studios and media houses.</p>
+        </div>
+
+      </div><!-- /hybrid-steps -->
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       STUDENT WORK / GALLERY — Poster Carousel
+  ============================================================ -->
+  <section id="gallery" aria-label="Student Work">
+    <div class="section-wrap">
+      <div class="section-eyebrow">Student Work</div>
+      <h2 class="section-h2">Creativity You Can See</h2>
+      <p class="section-p" style="color:rgba(255,255,255,.55);">Our students design, animate, and build from their very first week. Here's a glimpse of what comes out of our studios.</p>
+    </div>
+
+    <div class="gallery-carousel">
+
+      <!-- Arrows -->
+      <button class="gallery-arrow gallery-arrow-prev" aria-label="Previous" id="gal-prev">
+        <svg viewBox="0 0 24 24"><polyline points="15,18 9,12 15,6"/></svg>
+      </button>
+      <button class="gallery-arrow gallery-arrow-next" aria-label="Next" id="gal-next">
+        <svg viewBox="0 0 24 24"><polyline points="9,18 15,12 9,6"/></svg>
+      </button>
+
+      <!-- Track -->
+      <div class="gallery-track" id="gal-track">
+
+        <!-- 1 · Graphic Design -->
+        <div class="gallery-card gc-graphic">
+          <div class="gallery-card-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <div class="gallery-card-tag">Graphic Design</div>
+          <div class="gallery-label">Brand Identity</div>
+        </div>
+
+        <!-- 2 · 3D Animation -->
+        <div class="gallery-card gc-animation">
+          <div class="gallery-card-icon">
+            <svg viewBox="0 0 24 24"><path d="M15 10l4.553-2.07A1 1 0 0 1 21 8.84v6.32a1 1 0 0 1-1.447.91L15 14M3 8h12a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2z"/></svg>
+          </div>
+          <div class="gallery-card-tag">3D Animation</div>
+          <div class="gallery-label">Character Reel</div>
+        </div>
+
+        <!-- 3 · Photography -->
+        <div class="gallery-card gc-photo">
+          <div class="gallery-card-icon">
+            <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          </div>
+          <div class="gallery-card-tag">Photography</div>
+          <div class="gallery-label">Portrait Series</div>
+        </div>
+
+        <!-- 4 · Interior Design -->
+        <div class="gallery-card gc-interior">
+          <div class="gallery-card-icon">
+            <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+          </div>
+          <div class="gallery-card-tag">Interior Design</div>
+          <div class="gallery-label">Living Space</div>
+        </div>
+
+        <!-- 5 · Arch Visualisation -->
+        <div class="gallery-card gc-arch">
+          <div class="gallery-card-icon">
+            <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg>
+          </div>
+          <div class="gallery-card-tag">Arch Vis</div>
+          <div class="gallery-label">3D Render</div>
+        </div>
+
+        <!-- 6 · Cinematography -->
+        <div class="gallery-card gc-cinema">
+          <div class="gallery-card-icon">
+            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="2" y1="7" x2="7" y2="7"/><line x1="2" y1="17" x2="7" y2="17"/><line x1="17" y1="17" x2="22" y2="17"/><line x1="17" y1="7" x2="22" y2="7"/></svg>
+          </div>
+          <div class="gallery-card-tag">Cinematography</div>
+          <div class="gallery-label">Short Film</div>
+        </div>
+
+        <!-- 7 · Motion Graphics -->
+        <div class="gallery-card gc-motion">
+          <div class="gallery-card-icon">
+            <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+          </div>
+          <div class="gallery-card-tag">Motion Graphics</div>
+          <div class="gallery-label">Title Sequence</div>
+        </div>
+
+        <!-- 8 · Branding -->
+        <div class="gallery-card gc-branding">
+          <div class="gallery-card-icon">
+            <svg viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+          </div>
+          <div class="gallery-card-tag">Branding</div>
+          <div class="gallery-label">Package Design</div>
+        </div>
+
+        <!-- 9 · Visual Communication -->
+        <div class="gallery-card gc-graphic">
+          <div class="gallery-card-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </div>
+          <div class="gallery-card-tag">Visual Comm</div>
+          <div class="gallery-label">Campaign Art</div>
+        </div>
+
+        <!-- 10 · Typography -->
+        <div class="gallery-card gc-animation">
+          <div class="gallery-card-icon">
+            <svg viewBox="0 0 24 24"><polyline points="4,7 4,4 20,4 20,7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+          </div>
+          <div class="gallery-card-tag">Typography</div>
+          <div class="gallery-label">Type Poster</div>
+        </div>
+
+      </div><!-- /gallery-track -->
+    </div><!-- /gallery-carousel -->
+  </section>
+
+  <!-- ============================================================
+       ALUMNI — Horizontal Scroll-Snap Carousel
+  ============================================================ -->
+  <section id="alumni" aria-label="Alumni">
+    <div class="section-wrap">
+      <div class="section-eyebrow">Our Community</div>
+      <h2 class="section-h2">Alumni Designing the World</h2>
+      <p class="section-p">From Kampala to global studios — our graduates are building careers that matter.</p>
+    </div>
+
+    <div class="alumni-carousel">
+      <div class="alumni-track" id="alumni-track">
+
+        <!-- 1 -->
+        <div class="alumni-card">
+          <div class="alumni-card-bg"></div>
+          <div class="alumni-card-overlay"></div>
+          <div class="alumni-card-content">
+            <div class="alumni-card-label">Graphic Design · 2021</div>
+            <div class="alumni-card-name">Amara<br>Nakato</div>
+            <div class="alumni-card-role">Brand Designer</div>
+            <span class="alumni-card-co">JWT Africa</span>
+          </div>
+        </div>
+
+        <!-- 2 -->
+        <div class="alumni-card">
+          <div class="alumni-card-bg"></div>
+          <div class="alumni-card-overlay"></div>
+          <div class="alumni-card-content">
+            <div class="alumni-card-label">3D Animation · 2020</div>
+            <div class="alumni-card-name">Joel<br>Ssebunya</div>
+            <div class="alumni-card-role">3D Generalist</div>
+            <span class="alumni-card-co">Scanad Uganda</span>
+          </div>
+        </div>
+
+        <!-- 3 -->
+        <div class="alumni-card">
+          <div class="alumni-card-bg"></div>
+          <div class="alumni-card-overlay"></div>
+          <div class="alumni-card-content">
+            <div class="alumni-card-label">Interior Design · 2022</div>
+            <div class="alumni-card-name">Priya<br>Kamya</div>
+            <div class="alumni-card-role">Interior Architect</div>
+            <span class="alumni-card-co">Studio KLA</span>
+          </div>
+        </div>
+
+        <!-- 4 -->
+        <div class="alumni-card">
+          <div class="alumni-card-bg"></div>
+          <div class="alumni-card-overlay"></div>
+          <div class="alumni-card-content">
+            <div class="alumni-card-label">Visual Communication · 2021</div>
+            <div class="alumni-card-name">David<br>Ochieng</div>
+            <div class="alumni-card-role">Art Director</div>
+            <span class="alumni-card-co">Ogilvy East Africa</span>
+          </div>
+        </div>
+
+        <!-- 5 -->
+        <div class="alumni-card">
+          <div class="alumni-card-bg"></div>
+          <div class="alumni-card-overlay"></div>
+          <div class="alumni-card-content">
+            <div class="alumni-card-label">Arch Visualisation · 2023</div>
+            <div class="alumni-card-name">Grace<br>Auma</div>
+            <div class="alumni-card-role">Visualisation Artist</div>
+            <span class="alumni-card-co">Arch. Studio Nairobi</span>
+          </div>
+        </div>
+
+        <!-- 6 -->
+        <div class="alumni-card">
+          <div class="alumni-card-bg"></div>
+          <div class="alumni-card-overlay"></div>
+          <div class="alumni-card-content">
+            <div class="alumni-card-label">Short Courses · 2022</div>
+            <div class="alumni-card-name">Brian<br>Mugisha</div>
+            <div class="alumni-card-role">Motion Designer</div>
+            <span class="alumni-card-co">NTV Uganda</span>
+          </div>
+        </div>
+
+      </div><!-- /alumni-track -->
+
+      <!-- Arrows — centred below track like the reference -->
+      <div class="alumni-arrows">
+        <button class="alumni-arrow alumni-arrow-prev" id="alumni-prev" aria-label="Previous">
+          <svg viewBox="0 0 24 24"><polyline points="15,18 9,12 15,6"/></svg>
+        </button>
+        <button class="alumni-arrow alumni-arrow-next" id="alumni-next" aria-label="Next">
+          <svg viewBox="0 0 24 24"><polyline points="9,18 15,12 9,6"/></svg>
+        </button>
+      </div>
+
+    </div><!-- /alumni-carousel -->
+  </section>
+
+  <!-- ============================================================
+       EVENTS
+  ============================================================ -->
+  <section id="events" aria-label="Events">
+    <div class="section-wrap">
+      <div class="section-eyebrow">What's On</div>
+      <h2 class="section-h2">Upcoming Events</h2>
+      <p class="section-p" style="color:rgba(255,255,255,.65);">Open days, graduate showcases, industry talks, and community exhibitions — always something happening at AFID.</p>
+      <div class="events-list">
+
+        <div class="event-row">
+          <div class="event-date-block">
+            <div class="event-day">15</div>
+            <div class="event-mon">Jan 2027</div>
+          </div>
+          <div class="event-info">
+            <div class="event-title">January Open House — Explore AFID</div>
+            <div class="event-meta">📍 Plot 2D Katalima Road, Naguru Hill, Kampala &nbsp;·&nbsp; 10 AM – 3 PM</div>
+          </div>
+          <span class="event-badge">Open Day</span>
+        </div>
+
+        <div class="event-row">
+          <div class="event-date-block">
+            <div class="event-day">28</div>
+            <div class="event-mon">Feb 2027</div>
+          </div>
+          <div class="event-info">
+            <div class="event-title">Graduate Showcase: Class of 2026</div>
+            <div class="event-meta">📍 AFID Main Studio &amp; Gallery &nbsp;·&nbsp; 2 PM – 7 PM</div>
+          </div>
+          <span class="event-badge">Showcase</span>
+        </div>
+
+        <div class="event-row">
+          <div class="event-date-block">
+            <div class="event-day">12</div>
+            <div class="event-mon">Mar 2027</div>
+          </div>
+          <div class="event-info">
+            <div class="event-title">Design &amp; The African Economy — Panel Discussion</div>
+            <div class="event-meta">📍 Online + AFID Campus &nbsp;·&nbsp; 11 AM – 1 PM</div>
+          </div>
+          <span class="event-badge">Industry Talk</span>
+        </div>
+
+        <div class="event-row">
+          <div class="event-date-block">
+            <div class="event-day">05</div>
+            <div class="event-mon">May 2027</div>
+          </div>
+          <div class="event-info">
+            <div class="event-title">May Intake Orientation Day</div>
+            <div class="event-meta">📍 AFID Campus, Naguru Hill &nbsp;·&nbsp; 9 AM – 12 PM</div>
+          </div>
+          <span class="event-badge">Orientation</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CTA BANNER
+  ============================================================ -->
+  <section id="cta-banner" aria-label="Call to Action">
+    <h2 class="cta-h2">Your Future Starts With One Conversation</h2>
+    <p class="cta-p">Talk to our admissions team today. Honest answers about which programme fits you best — no pressure.</p>
+    <div class="cta-row">
+      <a href="#" class="btn-cta-white">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.26.2 2.47.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/></svg>
+        Book a Call with Admissions
+      </a>
+      <a href="#" class="btn-cta-outline">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+        Apply Now
+      </a>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-grid">
+
+        <div>
+          <div class="footer-logo">
+            <img src="logo2.PNG" alt="Artfield" />
+            <div class="footer-logo-text nav-logo-text">
+              <span class="logo-name">Artfield</span>
+              <span class="logo-sub">Institute of Design</span>
+            </div>
+          </div>
+          <p class="footer-tagline">Uganda's leading creative arts &amp; design institute — shaping Africa's next generation of industry disruptors.</p>
+
+          <!-- Social icons -->
+          <div class="footer-social">
+
+            <!-- TikTok -->
+            <a href="https://www.tiktok.com/@artfieldinstitute?lang=en" target="_blank" rel="noopener" aria-label="TikTok">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.19 8.19 0 0 0 4.79 1.53V6.75a4.85 4.85 0 0 1-1.02-.06z"/>
+              </svg>
+            </a>
+
+            <!-- YouTube -->
+            <a href="https://www.youtube.com/@artfieldinstitute1251" target="_blank" rel="noopener" aria-label="YouTube">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.54 3.5 12 3.5 12 3.5s-7.54 0-9.38.55A3.02 3.02 0 0 0 .5 6.19 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.81 3.02 3.02 0 0 0 2.12 2.14C4.46 20.5 12 20.5 12 20.5s7.54 0 9.38-.55a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.81zM9.75 15.52V8.48L15.5 12l-5.75 3.52z"/>
+              </svg>
+            </a>
+
+            <!-- LinkedIn -->
+            <a href="https://www.linkedin.com/company/artfield-institute-of-design-uganda/home/" target="_blank" rel="noopener" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05a3.74 3.74 0 0 1 3.37-1.85c3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77A1.75 1.75 0 0 0 0 1.73v20.54A1.75 1.75 0 0 0 1.77 24h20.45A1.76 1.76 0 0 0 24 22.27V1.73A1.76 1.76 0 0 0 22.22 0z"/>
+              </svg>
+            </a>
+
+            <!-- Instagram -->
+            <a href="https://www.instagram.com/artfieldinstitute/" target="_blank" rel="noopener" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/>
+              </svg>
+            </a>
+
+            <!-- X / Twitter -->
+            <a href="https://x.com/artfieldug" target="_blank" rel="noopener" aria-label="X (Twitter)">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.253 5.622 5.911-5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+              </svg>
+            </a>
+
+            <!-- Facebook -->
+            <a href="https://www.facebook.com/ArtfieldUg" target="_blank" rel="noopener" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.235 2.686.235v2.97h-1.513c-1.491 0-1.956.93-1.956 1.886v2.267h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/>
+              </svg>
+            </a>
+
+          </div><!-- /footer-social -->
+        </div>
+
+        <div class="footer-col">
+          <h4>Courses</h4>
+          <ul>
+            <li><a href="#">Graphic Design</a></li>
+            <li><a href="#">3D Animation</a></li>
+            <li><a href="#">Interior Design</a></li>
+            <li><a href="#">Visual Communication</a></li>
+            <li><a href="#">Arch Visualisation</a></li>
+            <li><a href="#">Short Courses</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Student Work</a></li>
+            <li><a href="#">Alumni</a></li>
+            <li><a href="#">Events</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">TVET Accreditation</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="#">Plot 2D Katalima Road</a></li>
+            <li><a href="#">Naguru Hill, Kampala</a></li>
+            <li><a href="mailto:info@artfield.ac.ug">info@artfield.ac.ug</a></li>
+            <li><a href="#">Mon – Fri, 9 AM – 5 PM</a></li>
+            <li><a href="#">Book a Call →</a></li>
+          </ul>
+        </div>
+
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Artfield Institute of Design, Uganda &nbsp;·&nbsp; All rights reserved</span>
+        <span>TVET Accredited &nbsp;·&nbsp; Plot 2D Katalima Road, Naguru Hill, Kampala</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CHATBOT BUTTON -->
+  <button id="af-chat-btn" title="Chat with AFID" aria-label="Open AFID chat">
+    <img src="logo2.PNG" alt="AFID" />
+  </button>
+
+  <!-- CHATBOT WIDGET -->
+  <div id="af-chat-widget" role="dialog" aria-label="AFID chatbot">
+
+    <div class="af-header">
+      <div class="af-avatar">
+        <img src="logo2.PNG" alt="Artfield" />
+      </div>
+      <div class="af-header-text">
+        <h3>AFID Assistant</h3>
+        <p><span class="af-status-dot"></span>Online &middot; Artfield Institute of Design</p>
+      </div>
+      <button class="af-hdr-btn" id="af-clear-btn" aria-label="Clear conversation">
+        <svg viewBox="0 0 24 24"><path d="M9 3v1H4v2h1v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V6h1V4h-5V3H9zm0 5h2v9H9V8zm4 0h2v9h-2V8z"/></svg>
+      </button>
+      <button class="af-hdr-btn" id="af-close-btn" aria-label="Close chat">
+        <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+      </button>
+    </div>
+
+    <div id="af-messages"></div>
+
+    <div id="af-reg-card">
+      <div class="af-reg-intro">
+        <p>👋 Welcome to <strong>Artfield Institute of Design</strong>.<br>Fill in your details to start chatting.</p>
+      </div>
+      <div class="af-reg-fields">
+        <div class="af-field-wrap">
+          <input id="af-reg-name" type="text" placeholder="Full Name" autocomplete="name" />
+          <span class="af-field-err" id="af-err-name"></span>
+        </div>
+        <div class="af-field-wrap">
+          <input id="af-reg-email" type="email" placeholder="Email Address" autocomplete="email" />
+          <span class="af-field-err" id="af-err-email"></span>
+        </div>
+        <div class="af-field-wrap">
+          <input id="af-reg-phone" type="tel" placeholder="Contact Number" autocomplete="tel" maxlength="15" />
+          <span class="af-field-err" id="af-err-phone"></span>
+        </div>
+        <button id="af-reg-submit">Start Chatting</button>
+      </div>
+    </div>
+
+    <div class="af-quick-replies" id="af-quick-replies"></div>
+
+    <div class="af-input-bar" id="af-input-bar-wrap" style="display:none;">
+      <input id="af-input" type="text" placeholder="Type your message..." autocomplete="off" />
+      <button id="af-send-btn" aria-label="Send">
+        <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+      </button>
+    </div>
+
+    <div class="af-footer">
+      Artfield Institute of Design &middot;
+      <a href="https://artfieldinstitute.com" target="_blank" rel="noopener">artfieldinstitute.com</a>
+    </div>
+
+    <div id="af-confirm-clear" role="alertdialog" aria-modal="true">
+      <div class="af-confirm-box">
+        <p>Clear this conversation?<br><strong>This cannot be undone.</strong></p>
+        <div class="af-confirm-actions">
+          <button id="af-confirm-yes">Yes, clear it</button>
+          <button id="af-confirm-no">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end widget -->
+
+  <!-- ============================================================
+       JAVASCRIPT
+  ============================================================ -->
+  <script>
+  'use strict';
+
+  /* =====================================================
+     LOADING SCREEN — dismiss after 2.5s
+  ===================================================== */
+  (function () {
+    var loader = document.getElementById('loader');
+    if (!loader) return;
+    window.addEventListener('load', function () {
+      setTimeout(function () {
+        loader.classList.add('hide');
+        setTimeout(function () { loader.style.display = 'none'; }, 850);
+      }, 1500);
+    });
+  })();
+  (function () {
+    var track     = document.getElementById('prog-track');
+    var well      = document.getElementById('prog-sticky-well');
+    var panels    = Array.from(document.querySelectorAll('.prog-panel'));
+    var dots      = Array.from(document.querySelectorAll('.prog-dot'));
+    var hint      = document.getElementById('prog-scroll-hint');
+    if (!track || !well || !panels.length) return;
+
+    var COUNT     = panels.length;      /* 6 */
+    var VH        = window.innerHeight;
+    var STEP      = VH;                 /* one full viewport per card */
+    var PARALLAX  = 0.4;               /* bg moves at 40% of card scroll speed */
+
+    /* ── Size the scroll container so we get COUNT viewports of scroll ── */
+    function setHeight() {
+      VH = window.innerHeight;
+      STEP = VH;
+      track.style.height = (COUNT * STEP + VH) + 'px';
+    }
+    setHeight();
+    window.addEventListener('resize', setHeight, { passive: true });
+
+    /* ── Dot click — jump to that card's scroll position ── */
+    dots.forEach(function (dot) {
+      dot.addEventListener('click', function () {
+        var idx = parseInt(dot.getAttribute('data-index'));
+        var trackTop = track.getBoundingClientRect().top + window.scrollY;
+        window.scrollTo({ top: trackTop + idx * STEP, behavior: 'smooth' });
+      });
+    });
+
+    /* ── Main scroll driver ── */
+    var lastRAF = null;
+    function onScroll() {
+      if (lastRAF) return;
+      lastRAF = requestAnimationFrame(tick);
+    }
+
+    function tick() {
+      lastRAF = null;
+      VH = window.innerHeight;
+      var trackTop  = track.getBoundingClientRect().top;   /* px from viewport top */
+      var scrolled  = -trackTop;                           /* how far we've scrolled into the track */
+
+      /* Raw card index (which card "owns" the current scroll position) */
+      var rawIndex  = scrolled / STEP;
+      var clamped   = Math.max(0, Math.min(COUNT - 1, rawIndex));
+      var activeIdx = Math.min(COUNT - 1, Math.max(0, Math.floor(rawIndex + 0.08)));
+
+      /* Hide scroll hint after first card */
+      if (hint) hint.classList.toggle('hidden', rawIndex > 0.3);
+
+      panels.forEach(function (panel, i) {
+        var bg = panel.querySelector('.prog-panel-bg');
+
+        var localProgress = rawIndex - (i - 1);
+        localProgress     = Math.max(0, Math.min(1, localProgress));
+
+        var slideY;
+        if (i === 0) {
+          /* First card stays put — it's the base */
+          slideY = 0;
+        } else {
+          /* Slide in from below using actual well height in px, not % */
+          slideY = (1 - localProgress) * VH;
+        }
+
+        /* Apply: centred base position + slide offset */
+        panel.style.transform  = 'translate(-50%, calc(-50% + ' + slideY + 'px))';
+        panel.style.zIndex     = i + 1;
+
+        /* ── Parallax on background layer ──
+           When the card is fully visible (localProgress=1) and we keep scrolling
+           (rawIndex > i), the background drifts upward at PARALLAX speed.          */
+        if (bg) {
+          var bgScrolled = Math.max(0, rawIndex - i);
+          bgScrolled     = Math.min(1, bgScrolled);
+          var bgShift    = bgScrolled * STEP * PARALLAX;
+          bg.style.transform = 'translateY(-' + bgShift + 'px)';
+        }
+
+        if (i === activeIdx) {
+          panel.classList.add('is-active');
+          var colour = panel.style.getPropertyValue('--panel-colour') ||
+                       getComputedStyle(panel).getPropertyValue('--panel-colour');
+          if (colour && well) {
+            well.style.backgroundColor = colour.trim();
+          }
+        } else {
+          panel.classList.remove('is-active');
+        }
+      });
+
+      /* ── Dots ── */
+      dots.forEach(function (dot, i) {
+        dot.classList.toggle('active', i === activeIdx);
+      });
+    }
+
+    /* Respect reduced-motion — skip parallax but keep reveal */
+    var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) {
+      panels.forEach(function (p) {
+        p.style.transform = 'translate(-50%, -50%)';
+        p.classList.add('is-active');
+      });
+      well.style.position  = 'relative';
+      well.style.height    = 'auto';
+      well.style.display   = 'flex';
+      well.style.flexDirection = 'column';
+      well.style.alignItems = 'center';
+      well.style.gap       = '32px';
+      well.style.padding   = '48px 0';
+      track.style.height   = 'auto';
+      panels.forEach(function (p) {
+        p.style.position = 'relative';
+        p.style.top = 'auto'; p.style.left = 'auto';
+        p.style.transform = 'none';
+        p.style.marginBottom = '0';
+      });
+      return;
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    tick(); /* initial paint */
+  })();
+
+  /* =====================================================
+     NAVBAR
+  ===================================================== */
+  (function () {
+    var annBar  = document.getElementById('ann-bar');
+    var annClose= document.getElementById('ann-close');
+    var navbar  = document.getElementById('navbar');
+    var burger  = document.getElementById('hamburger');
+    var mobMenu = document.getElementById('mobile-menu');
+    var ANN_H   = 44;
+    var annGone = false;
+
+    function dismissAnn() {
+      annBar.classList.add('gone');
+      annGone = true;
+      navbar.classList.add('no-ann');
+      mobMenu.style.top = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) + 'px';
+    }
+    annClose.addEventListener('click', dismissAnn);
+
+    function onScroll() {
+      navbar.classList.toggle('scrolled',   window.scrollY > 60);
+      navbar.classList.toggle('at-top',     window.scrollY <= 60);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    var navItems = document.querySelectorAll('.nav-item');
+    function closeAll(except) {
+      navItems.forEach(function(item) {
+        if (item === except) return;
+        item.classList.remove('open');
+        var btn = item.querySelector('[data-dropdown]');
+        if (btn) btn.setAttribute('aria-expanded','false');
+      });
+    }
+    navItems.forEach(function(item) {
+      var btn = item.querySelector('[data-dropdown]');
+      if (!btn) return;
+      item.addEventListener('mouseenter', function() { closeAll(item); item.classList.add('open'); btn.setAttribute('aria-expanded','true'); });
+      item.addEventListener('mouseleave', function() { item.classList.remove('open'); btn.setAttribute('aria-expanded','false'); });
+      btn.addEventListener('keydown', function(e) {
+        if (e.key==='Enter'||e.key===' ') {
+          e.preventDefault();
+          var o = item.classList.contains('open'); closeAll(null);
+          if (!o) { item.classList.add('open'); btn.setAttribute('aria-expanded','true'); var f=item.querySelector('.dropdown a'); if(f) f.focus(); }
+        }
+        if (e.key==='Escape') { item.classList.remove('open'); btn.setAttribute('aria-expanded','false'); btn.focus(); }
+      });
+    });
+    document.addEventListener('click', function(e) { if (!e.target.closest('.nav-item')) closeAll(null); });
+
+    burger.addEventListener('click', function() {
+      var open = mobMenu.classList.toggle('open');
+      burger.classList.toggle('open', open);
+      burger.setAttribute('aria-expanded', String(open));
+      mobMenu.setAttribute('aria-hidden', String(!open));
+    });
+    document.querySelectorAll('.mob-link[data-mob]').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var id=btn.getAttribute('data-mob'), sub=document.getElementById(id), item=btn.closest('.mob-item'), was=item.classList.contains('open');
+        document.querySelectorAll('.mob-item').forEach(function(i) {
+          i.classList.remove('open');
+          var s=i.querySelector('.mob-sub'); if(s) s.classList.remove('open');
+          var b=i.querySelector('.mob-link[data-mob]'); if(b) b.setAttribute('aria-expanded','false');
+        });
+        if (!was) { item.classList.add('open'); sub.classList.add('open'); btn.setAttribute('aria-expanded','true'); }
+      });
+    });
+    mobMenu.querySelectorAll('a').forEach(function(a) {
+      a.addEventListener('click', function() {
+        mobMenu.classList.remove('open'); burger.classList.remove('open');
+        burger.setAttribute('aria-expanded','false'); mobMenu.setAttribute('aria-hidden','true');
+      });
+    });
+  })();
+
+
+  /* =====================================================
+     CHATBOT
+  ===================================================== */
+  (function () {
+    var KB = {
+      website: 'https://artfieldinstitute.com',
+      address: 'Plot 2D Katalima Road, Naguru Hill, Kampala',
+      hours:   'Monday to Friday, 9 AM - 5 PM',
+      deadline:'August 31 (for the September intake)',
+      appFee:  'UGX 100,000 (non-refundable)',
+      tvet: 'Artfield Institute of Design is an approved institution under Uganda\'s <strong>Technical and Vocational Education and Training (TVET)</strong> framework.\n\nAll programmes are accredited by:\n✅ <strong>National Council for Higher Education (NCHE)</strong>\n✅ <strong>Directorate of Industrial Training (DIT)</strong>\n✅ <strong>Uganda Business &amp; Technical Examinations Board (UBTEB)</strong>',
+      diplomaPrograms: [
+        { name: 'Diploma in Visual Communication', desc: 'Communication principles, graphics, animation, illustration, typography, interactive web design, advertising and short film.' },
+        { name: 'Diploma in Interior Design', desc: 'Spatial design, materials, colours and lighting. Opens careers in design firms or entrepreneurship.' },
+        { name: 'Diploma in 3D Animation & Digital Media Design', desc: 'Basic to advanced 3D modelling, rigging, character and environment creation, texture mapping and digital media.' },
+        { name: 'Diploma in Graphic Design', desc: 'Planning and producing visual content; proficiency in Adobe Creative Suite.' },
+        { name: 'National Diploma in Architectural Visualisation', desc: '3D renderings, virtual walkthroughs, emerging technologies and architectural design fundamentals.' },
+      ],
+      certificatePrograms: [
+        { name: 'Certificate in Interior Design', desc: 'Practical interior design principles and business presentation skills.' },
+        { name: 'Certificate in Landscaping', desc: 'Planning, designing and managing open spaces.' },
+        { name: 'Certificate in Scriptwriting', desc: 'Story structure, character development, visual storytelling for film, series and theatre.' },
+        { name: 'Certificate in Motion Graphics & Broadcast Design', desc: 'Animation, broadcast graphics and motion design fundamentals.' },
+        { name: 'Certificate in Audio Production', desc: 'Music and audio production techniques for broadcast and digital media.' },
+        { name: 'Certificate in Multimedia & Interactive Design', desc: 'Digital media, interactive design and multimedia production.' },
+        { name: 'Certificate in Branding & Packaging Design', desc: 'Brand identity, packaging design and visual branding systems.' },
+        { name: 'Certificate in Product Design & Innovation', desc: 'Product concept development, prototyping and innovation methods.' },
+      ],
+      shortCourses: [
+        'Motion Graphics with After Effects','Adobe Photoshop','Photography','Cinematography',
+        '3D Max','SketchUp Pro','AutoCAD 2D & 3D','Autodesk Revit','ArchiCAD','Design Thinking',
+        'Digital Marketing','Social Media Marketing','Mobile Marketing','Events Management',
+        'Comic Illustration','Typography',
+      ],
+      alumni: [
+        'Sharon S. Mirembe — Marketer at DTB (Diploma in Visual Communication)',
+        'Blessing Charity Birungi — CEO, Selcuoth Interiors (Certificate in Interior Design)',
+        'Isaac Ndahura — CEO, Tribl Visual Communications (Diploma in Visual Communication)',
+        'Jemimah Atim — Lead Animator, Creatures Animation Studio (3D Animation, 2017)',
+        'Joshua Muhango — Animator & Character Designer (3D Animation, 2021)',
+      ],
+    };
+    var FORMSPREE_ID = 'maejnleq';
+
+    function saveLead(n,e,p) {
+      try { var ex=JSON.parse(localStorage.getItem('afid_leads')||'[]'); ex.push({name:n,email:e,phone:p,ts:new Date().toISOString()}); localStorage.setItem('afid_leads',JSON.stringify(ex)); } catch(err){}
+      fetch('https://formspree.io/f/'+FORMSPREE_ID,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({name:n,email:e,phone:p,_subject:'New AFID Lead: '+n,_replyto:e,message:'Name: '+n+'\nEmail: '+e+'\nPhone: '+p})}).catch(function(){});
+    }
+
+    var state='REG', visName='', visEmail='', visPhone='';
+    var widget=document.getElementById('af-chat-widget'), openBtn=document.getElementById('af-chat-btn');
+    var closeBtn=document.getElementById('af-close-btn'), clearBtn=document.getElementById('af-clear-btn');
+    var msgArea=document.getElementById('af-messages'), input=document.getElementById('af-input');
+    var sendBtn=document.getElementById('af-send-btn'), qrArea=document.getElementById('af-quick-replies');
+    var confirmBox=document.getElementById('af-confirm-clear'), confirmYes=document.getElementById('af-confirm-yes'), confirmNo=document.getElementById('af-confirm-no');
+    var regCard=document.getElementById('af-reg-card'), regName=document.getElementById('af-reg-name');
+    var regEmail=document.getElementById('af-reg-email'), regPhone=document.getElementById('af-reg-phone');
+    var regSubmit=document.getElementById('af-reg-submit');
+    var errName=document.getElementById('af-err-name'), errEmail=document.getElementById('af-err-email'), errPhone=document.getElementById('af-err-phone');
+    var inputBar=document.getElementById('af-input-bar-wrap');
+
+    openBtn.addEventListener('click', function(){ widget.classList.add('open'); setTimeout(function(){ (state==='REG'?regName:input).focus(); },300); });
+    closeBtn.addEventListener('click', function(){ widget.classList.remove('open'); });
+
+    regSubmit.addEventListener('click', handleReg);
+    [regName,regEmail,regPhone].forEach(function(f){ f.addEventListener('keydown',function(e){ if(e.key==='Enter') handleReg(); }); });
+
+    function handleReg() {
+      var valid=true;
+      var nv=regName.value.trim();
+      if(!nv){ errName.textContent='Please enter your name.'; regName.classList.add('af-invalid'); valid=false; }
+      else { errName.textContent=''; regName.classList.remove('af-invalid'); }
+      var ev=regEmail.value.trim().toLowerCase();
+      if(!validEmail(ev)){ errEmail.textContent='Please enter a valid email address.'; regEmail.classList.add('af-invalid'); valid=false; }
+      else { errEmail.textContent=''; regEmail.classList.remove('af-invalid'); }
+      var pv=regPhone.value.trim().replace(/\s+/g,'');
+      if(!validPhone(pv)){ errPhone.textContent='Please enter a valid contact number.'; regPhone.classList.add('af-invalid'); valid=false; }
+      else { errPhone.textContent=''; regPhone.classList.remove('af-invalid'); }
+      if(!valid) return;
+      visName=nv; visEmail=ev; visPhone=pv;
+      regSubmit.disabled=true; regSubmit.textContent='Starting...';
+      saveLead(visName,visEmail,visPhone);
+      regCard.classList.add('af-hidden'); inputBar.style.display='flex'; state='CHAT';
+      botReply('👋 Welcome, <strong>'+visName+'</strong>!\n\nI\'m the AFID Assistant for Artfield Institute of Design. Our admissions team will be in touch shortly. 🎨\n\nHow can I help you today?', 800);
+      setTimeout(function(){ setQR(['📚 All Courses','📝 How to Apply','📅 Intake Dates','💰 Fees','✅ TVET Accreditation','📍 Location','💼 Careers','🕐 Office Hours']); input.focus(); }, 1000);
+    }
+
+    clearBtn.addEventListener('click', function(){ confirmBox.classList.add('show'); });
+    confirmNo.addEventListener('click', function(){ confirmBox.classList.remove('show'); });
+    confirmYes.addEventListener('click', function(){
+      confirmBox.classList.remove('show'); msgArea.innerHTML=''; qrArea.innerHTML='';
+      state='REG'; visName=visEmail=visPhone='';
+      regCard.classList.remove('af-hidden'); regName.value=regEmail.value=regPhone.value='';
+      errName.textContent=errEmail.textContent=errPhone.textContent='';
+      regName.classList.remove('af-invalid'); regEmail.classList.remove('af-invalid'); regPhone.classList.remove('af-invalid');
+      regSubmit.disabled=false; regSubmit.textContent='Start Chatting'; inputBar.style.display='none';
+      setTimeout(function(){ regName.focus(); },200);
+    });
+
+    function addMsg(text, who) {
+      var wrap=document.createElement('div'); wrap.className='af-msg '+who;
+      var ava=document.createElement('div'); ava.className='af-mini-avatar';
+      if (who==='bot') {
+        var img=document.createElement('img'); img.src='logo2.PNG'; img.alt='AFID';
+        ava.appendChild(img);
+      } else {
+        var init=document.createElement('span'); init.className='af-user-init';
+        init.textContent=visName ? visName[0].toUpperCase() : 'U';
+        ava.appendChild(init);
+      }
+      var bub=document.createElement('div'); bub.className='af-bubble';
+      bub.innerHTML=text.replace(/\n/g,'<br>');
+      wrap.appendChild(ava); wrap.appendChild(bub);
+      msgArea.appendChild(wrap); msgArea.scrollTop=msgArea.scrollHeight;
+    }
+    function showTyping(){
+      var w=document.createElement('div'); w.className='af-msg bot'; w.id='af-typing';
+      var a=document.createElement('div'); a.className='af-mini-avatar';
+      var img=document.createElement('img'); img.src='logo2.PNG'; img.alt='AFID';
+      a.appendChild(img);
+      var b=document.createElement('div'); b.className='af-bubble';
+      b.innerHTML='<div class="af-typing"><span></span><span></span><span></span></div>';
+      w.appendChild(a); w.appendChild(b); msgArea.appendChild(w); msgArea.scrollTop=msgArea.scrollHeight;
+    }
+    function hideTyping(){ var el=document.getElementById('af-typing'); if(el) el.remove(); }
+    function botReply(text,delay){
+      delay=delay||900; showTyping();
+      return new Promise(function(res){ setTimeout(function(){ hideTyping(); addMsg(text,'bot'); res(); },delay); });
+    }
+    function setQR(labels){
+      qrArea.innerHTML='';
+      labels.forEach(function(l){ var btn=document.createElement('button'); btn.className='af-qr-btn'; btn.textContent=l; btn.addEventListener('click',function(){ handleInput(l, true); }); qrArea.appendChild(btn); });
+    }
+
+    function getAnswer(raw) {
+      var q=raw.toLowerCase();
+      var W=function(kws){ return kws.some(function(k){ return q.includes(k); }); };
+
+      if(W(['tvet','accredited','accreditation','nche','ubteb','dit','certified','recognised','recognized'])) return '✅ '+KB.tvet;
+
+      if(W(['courses','programmes','programs','what do you offer','all courses','study'])){
+        var d=KB.diplomaPrograms.map(function(p){ return '🎓 '+p.name; }).join('\n');
+        var c=KB.certificatePrograms.map(function(p){ return '📜 '+p.name; }).join('\n');
+        var s=KB.shortCourses.map(function(n){ return '⚡ '+n; }).join('\n');
+        return '🎨 Here is the full range of programmes at Artfield:\n\n<strong>Diploma Programmes (2 years)</strong>\n'+d+'\n\n<strong>Certificate Programmes (2 years)</strong>\n'+c+'\n\n<strong>Short Courses (4 months)</strong>\n'+s;
+      }
+      if(W(['diploma'])) return '🎓 Our <strong>Diploma Programmes</strong> run for 2 years (Mon–Fri):\n\n'+KB.diplomaPrograms.map(function(p){ return '▸ <strong>'+p.name+'</strong>\n  '+p.desc; }).join('\n\n');
+      if(W(['certificate'])) return '📜 Our <strong>Certificate Programmes</strong> run for 2 years:\n\n'+KB.certificatePrograms.map(function(p){ return '▸ <strong>'+p.name+'</strong>\n  '+p.desc; }).join('\n\n');
+      if(W(['short course','short courses'])) return '⚡ Our <strong>Short Courses</strong> run for 4 months:\n\n'+KB.shortCourses.map(function(n){ return '▸ '+n; }).join('\n');
+
+      for(var i=0;i<KB.diplomaPrograms.length+KB.certificatePrograms.length;i++){
+        var all=KB.diplomaPrograms.concat(KB.certificatePrograms), p=all[i];
+        if(q.includes(p.name.toLowerCase())) return '📖 <strong>'+p.name+'</strong>\n\n'+p.desc;
+      }
+      if(W(['interior','space','room','furniture','decor'])) return '🏠 <strong>Diploma in Interior Design</strong>\n\n'+KB.diplomaPrograms[1].desc+'\n\nWe also offer a <strong>Certificate in Interior Design</strong> and a <strong>Certificate in Landscaping</strong>.';
+      if(W(['animation','3d','rigging','modelling','modeling'])) return '🎬 <strong>Diploma in 3D Animation & Digital Media Design</strong>\n\n'+KB.diplomaPrograms[2].desc;
+      if(W(['graphic','photoshop','illustrator','indesign','adobe'])) return '✏️ <strong>Diploma in Graphic Design</strong>\n\n'+KB.diplomaPrograms[3].desc;
+      if(W(['visual communication','advertising'])) return '📢 <strong>Diploma in Visual Communication</strong>\n\n'+KB.diplomaPrograms[0].desc;
+      if(W(['architecture','architectural','revit','autocad','archicad','sketchup'])) return '🏗️ <strong>National Diploma in Architectural Visualisation</strong>\n\n'+KB.diplomaPrograms[4].desc;
+      if(W(['photography','cinematography','film','video'])) return '📷 Photography and 🎬 Cinematography are both available as <strong>short courses</strong>.\n\nFor a broader digital path, the <strong>Diploma in 3D Animation</strong> covers film and digital storytelling.';
+      if(W(['audio','music','sound','recording'])) return '🎧 <strong>Certificate in Audio Production</strong>\n\n'+KB.certificatePrograms[4].desc;
+      if(W(['marketing','digital marketing','social media','branding'])) return '📣 Marketing and branding courses:\n\n▸ Certificate in Branding & Packaging Design\n▸ Short Course: Digital Marketing\n▸ Short Course: Social Media Marketing\n▸ Short Course: Mobile Marketing';
+      if(W(['apply','application','enrol','enroll','join','register'])) return '📝 Applying to Artfield:\n\n1️⃣ Book a call at <a href="'+KB.website+'/apply-today/" target="_blank">artfieldinstitute.com/apply-today</a>\n2️⃣ Complete the application form\n3️⃣ Submit academic transcripts and passport photos\n4️⃣ Pay the application fee: <strong>'+KB.appFee+'</strong>\n\nOur team guides you through the rest. 😊';
+      if(W(['requirements','entry','what do i need'])) return '📋 <strong>Admission Requirements:</strong>\n\n✔️ Completed application form\n✔️ Academic transcripts\n✔️ Passport-size photos\n✔️ Application fee: <strong>'+KB.appFee+'</strong>';
+      if(W(['fees','fee','cost','tuition','how much','payment'])) return '💰 Application fee: <strong>'+KB.appFee+'</strong>.\n\nTuition varies by programme. <a href="'+KB.website+'/apply-today/" target="_blank">📞 Book a call</a> for a full breakdown.';
+      if(W(['intake','intakes','when','start','deadline','january','may','september'])) return '📅 Artfield has <strong>3 intakes per year</strong>:\n\n🗓️ January\n🗓️ May (currently open!)\n🗓️ September\n\nSeptember deadline: <strong>'+KB.deadline+'</strong>\n\n<a href="'+KB.website+'/apply-today/" target="_blank">Apply today →</a>';
+      if(W(['duration','how long','years','months','part time','full time'])) return '⏱️ Programme durations:\n\n🎓 Diplomas & Certificates: <strong>2 years</strong> (full-time, Mon–Fri)\n⚡ Short Courses: <strong>4 months</strong>';
+      if(W(['online','hybrid','distance','remote'])) return '💻 Online and hybrid options are <strong>currently under review</strong>.\n\nVisit <a href="'+KB.website+'" target="_blank">artfieldinstitute.com</a> for updates.';
+      if(W(['accommodation','hostel','housing','boarding'])) return '🏠 Artfield does not provide on-campus accommodation. Contact the <strong>Dean of Students Office</strong> for nearby hostel recommendations.';
+      if(W(['location','where','address','map','kampala','naguru','directions'])) return '📍 <strong>Artfield Institute of Design</strong>\n'+KB.address+'\n\n<a href="'+KB.website+'/contact/" target="_blank">View on map →</a>';
+      if(W(['hours','office hours','working hours','when are you open'])) return '🕐 <strong>Office Hours:</strong>\n'+KB.hours+'\n\n<a href="'+KB.website+'/apply-today/" target="_blank">📞 Book a call with admissions</a>';
+      if(W(['contact','email','phone','call','reach','get in touch'])) return '📬 <strong>Get in Touch:</strong>\n\n📍 '+KB.address+'\n🕐 '+KB.hours+'\n🌐 <a href="'+KB.website+'" target="_blank">artfieldinstitute.com</a>';
+      if(W(['facilities','studio','lab','campus','library'])) return '🏛️ <strong>Campus Facilities:</strong>\n\nState-of-the-art studios, computer labs, an Interior Design workshop, a library and collaborative workspaces. ✨';
+      if(W(['career','job','internship','employment','placement'])) return '💼 <strong>Career Services:</strong>\n\n🤝 Internship placement\n📄 CV workshops\n🎯 Career counselling\n🌐 Industry networking';
+      if(W(['alumni','graduates','past students','success'])) return '🌟 Our graduates are thriving!\n\n'+KB.alumni.map(function(a){ return '▸ '+a; }).join('\n')+'\n\n<a href="'+KB.website+'/alumni/" target="_blank">More alumni stories →</a>';
+      if(W(['scholarship','financial aid','bursary'])) return '🏅 Artfield offers scholarships and financial aid. Check <a href="'+KB.website+'" target="_blank">artfieldinstitute.com</a> regularly for active opportunities.';
+      if(W(['about','who are you','what is artfield','history','mission'])) return '🎨 I\'m the <strong>AFID Assistant</strong> for <strong>Artfield Institute of Design</strong> — Uganda\'s leading creative design institution in Kampala. All programmes are TVET-accredited. ✅\n\n🌐 <a href="'+KB.website+'" target="_blank">artfieldinstitute.com</a>';
+      if(W(['hi','hello','hey','good morning','good afternoon'])) return '👋 Hello'+(visName?', <strong>'+visName+'</strong>':'')+' ! How can I help you today? 😊';
+      if(W(['how are you','whats up',"what's up"])) return '😊 Doing great, thank you'+(visName?', <strong>'+visName+'</strong>':'')+' ! What would you like to know about Artfield?';
+      if(W(['thank','thanks','thank you'])) return '🙏 You\'re welcome'+(visName?', <strong>'+visName+'</strong>':'')+' ! Anything else I can help with?';
+      if(W(['bye','goodbye','see you'])) return '👋 Goodbye'+(visName?', <strong>'+visName+'</strong>':'')+' ! Hope to see you at Artfield soon. 🎨';
+      var fb=['🤔 I\'m not sure about that one. Try asking about our courses, admissions, fees or campus.','😊 That\'s a bit outside what I know. I\'m best at questions about Artfield\'s programmes and campus life.','💡 Ask me about our courses, fees, intake dates, location or how to apply.'];
+      return fb[Math.floor(Math.random()*fb.length)];
+    }
+
+    function handleInput(text, fromQuickReply){
+      if(!text.trim()) return;
+      qrArea.innerHTML=''; addMsg(text,'user'); input.value='';
+      if(state!=='CHAT') return;
+      botReply(getAnswer(text),800).then(function(){
+        if(!fromQuickReply){
+          setQR(['📚 All Courses','📝 How to Apply','📅 Intake Dates','💰 Fees','✅ TVET Accreditation','📍 Location','💼 Careers','📬 Contact']);
+        }
+      });
+    }
+
+    sendBtn.addEventListener('click', function(){ handleInput(input.value); });
+    input.addEventListener('keydown', function(e){ if(e.key==='Enter') handleInput(input.value); });
+
+    function cap(s){ return s.charAt(0).toUpperCase()+s.slice(1).toLowerCase(); }
+    function validEmail(e){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e); }
+    function validPhone(p){ return /^[0-9+\-\s]{7,15}$/.test(p)&&p.replace(/\D/g,'').length>=7; }
+
+  })();
+
+  /* =====================================================
+     ALUMNI CAROUSEL
+  ===================================================== */
+  (function () {
+    var track    = document.getElementById('alumni-track');
+    var btnPrev  = document.getElementById('alumni-prev');
+    var btnNext  = document.getElementById('alumni-next');
+    var section  = document.getElementById('alumni');
+    if (!track || !section) return;
+
+    var cards = Array.from(track.querySelectorAll('.alumni-card'));
+
+    /* ── Scroll-reveal on entry ── */
+    var cardObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('card-visible');
+        cardObs.unobserve(entry.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    cards.forEach(function (card, i) {
+      card.style.transitionDelay = (i * 0.09) + 's';
+      cardObs.observe(card);
+    });
+
+    /* ── Arrow navigation — scroll by one card width ── */
+    function getCardWidth() {
+      return cards[0] ? cards[0].getBoundingClientRect().width : 320;
+    }
+    btnPrev && btnPrev.addEventListener('click', function () {
+      track.scrollBy({ left: -getCardWidth(), behavior: 'smooth' });
+    });
+    btnNext && btnNext.addEventListener('click', function () {
+      track.scrollBy({ left:  getCardWidth(), behavior: 'smooth' });
+    });
+
+    /* ── Drag to scroll ── */
+    var isDragging   = false;
+    var startX       = 0;
+    var scrollStart  = 0;
+
+    track.addEventListener('mousedown', function (e) {
+      isDragging  = true;
+      startX      = e.pageX;
+      scrollStart = track.scrollLeft;
+      track.classList.add('is-dragging');
+    });
+    window.addEventListener('mousemove', function (e) {
+      if (!isDragging) return;
+      track.scrollLeft = scrollStart - (e.pageX - startX);
+    });
+    window.addEventListener('mouseup', function () {
+      isDragging = false;
+      track.classList.remove('is-dragging');
+    });
+
+    /* Touch */
+    var tx = 0, ts = 0;
+    track.addEventListener('touchstart', function (e) {
+      tx = e.touches[0].pageX; ts = track.scrollLeft;
+    }, { passive: true });
+    track.addEventListener('touchmove', function (e) {
+      track.scrollLeft = ts - (e.touches[0].pageX - tx);
+    }, { passive: true });
+  })();
+  (function () {
+    var track   = document.getElementById('gal-track');
+    var btnPrev = document.getElementById('gal-prev');
+    var btnNext = document.getElementById('gal-next');
+    if (!track) return;
+
+    var STEP = 316; /* card width (300) + gap (16) */
+
+    /* ── Arrow scroll ── */
+    function scrollBy(dir) {
+      track.scrollBy({ left: dir * STEP * 2, behavior: 'smooth' });
+    }
+    btnPrev.addEventListener('click', function () { scrollBy(-1); });
+    btnNext.addEventListener('click', function () { scrollBy(1); });
+
+    /* ── Slide-in on scroll into view ── */
+    var section = document.getElementById('gallery');
+    var cards   = Array.from(track.querySelectorAll('.gallery-card'));
+
+    /* Observe the section once for the header animation */
+    var sectionObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        section.classList.add('gallery-visible');
+        sectionObs.unobserve(entry.target);
+      });
+    }, { threshold: 0.1 });
+    sectionObs.observe(section);
+
+    /* Observe every card individually — reveal as each enters viewport */
+    var cardObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('card-visible');
+        cardObs.unobserve(entry.target);
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+    cards.forEach(function (card, i) {
+      /* stagger purely via CSS transition-delay so the observer fires immediately */
+      card.style.transitionDelay = (i * 0.07) + 's';
+      cardObs.observe(card);
+    });
+
+    /* ── Drag / swipe ── */
+    var isDragging  = false;
+    var startX      = 0;
+    var scrollStart = 0;
+
+    track.addEventListener('mousedown', function (e) {
+      isDragging  = true;
+      startX      = e.pageX;
+      scrollStart = track.scrollLeft;
+      track.classList.add('is-dragging');
+    });
+    window.addEventListener('mousemove', function (e) {
+      if (!isDragging) return;
+      track.scrollLeft = scrollStart - (e.pageX - startX);
+    });
+    window.addEventListener('mouseup', function () {
+      isDragging = false;
+      track.classList.remove('is-dragging');
+    });
+
+    /* Touch */
+    var touchStartX     = 0;
+    var touchScrollStart = 0;
+    track.addEventListener('touchstart', function (e) {
+      touchStartX      = e.touches[0].pageX;
+      touchScrollStart = track.scrollLeft;
+    }, { passive: true });
+    track.addEventListener('touchmove', function (e) {
+      track.scrollLeft = touchScrollStart - (e.touches[0].pageX - touchStartX);
+    }, { passive: true });
+
+    /* Prevent click firing after a drag */
+    track.addEventListener('click', function (e) {
+      if (Math.abs(track.scrollLeft - scrollStart) > 4) e.preventDefault();
+    });
+  })();
+  </script>
+
+</body>
+</html>
